@@ -22,15 +22,15 @@ const overall = Math.round(
 	iar.categories.reduce((s, c) => s + (c.score * c.weight) / 100, 0),
 );
 const grade =
-	overall >= 95
-		? 'A+'
-		: overall >= 80
-			? 'A'
-			: overall >= 70
-				? 'B'
+	overall >= 90
+		? 'A'
+		: overall >= 75
+			? 'B'
+			: overall >= 60
+				? 'C'
 				: overall >= 40
-					? 'C'
-					: 'D';
+					? 'D'
+					: 'F';
 
 const BAR_TINTS = ['bg-forest', 'bg-clay', 'bg-sun', 'bg-forest', 'bg-clay'];
 
@@ -86,7 +86,7 @@ function ScanCard({ drive }: { drive: MotionValue<number> }) {
 		v < 0.24
 			? 'Ready to scan'
 			: v < 0.9
-				? 'Scanning 41 checkpoints…'
+				? `Scanning ${iar.checkpoints} checkpoints…`
 				: 'Report ready',
 	);
 	const ring = useTransform(drive, [0.7, 0.92], [0, overall / 100]);
