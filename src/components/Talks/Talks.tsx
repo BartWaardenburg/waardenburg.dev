@@ -110,12 +110,14 @@ export function Talks() {
 					</h2>
 					<dl className="grid grid-cols-3 gap-6">
 						{teaching.map((t) => (
-							<div key={t.label} className="border-t-2 border-fg pt-4">
-								<dt className="sr-only">{t.label}</dt>
-								<dd className="display text-5xl md:text-6xl">{t.value}</dd>
-								<dd className="mt-2 text-sm font-medium text-muted">
+							<div
+								key={t.label}
+								className="flex flex-col border-t-2 border-fg pt-4"
+							>
+								<dt className="order-last mt-2 text-sm font-medium text-muted">
 									{t.label}
-								</dd>
+								</dt>
+								<dd className="display text-5xl md:text-6xl">{t.value}</dd>
 							</div>
 						))}
 					</dl>

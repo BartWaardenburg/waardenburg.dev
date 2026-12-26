@@ -11,6 +11,8 @@ import { useEffect, useRef, useState } from 'react';
 import { nav } from '@/content';
 
 const MENU_ID = 'site-menu';
+/** The `lg` breakpoint, where the links in the bar replace the menu. */
+const WIDE = '(min-width: 64rem)';
 
 export function Header() {
 	const ref = useRef<HTMLElement>(null);
@@ -40,9 +42,13 @@ export function Header() {
 			if (e.target instanceof Node && !ref.current?.contains(e.target))
 				setOpen(false);
 		};
+		const wide = window.matchMedia(WIDE);
+		const onWide = () => setOpen(false);
+		wide.addEventListener('change', onWide);
 		document.addEventListener('keydown', onKeyDown);
 		document.addEventListener('pointerdown', onPointerDown);
 		return () => {
+			wide.removeEventListener('change', onWide);
 			document.removeEventListener('keydown', onKeyDown);
 			document.removeEventListener('pointerdown', onPointerDown);
 		};
@@ -61,6 +67,10 @@ export function Header() {
 				className="fixed inset-x-0 top-0 z-50"
 				animate={{ y: hidden && !open ? '-110%' : '0%' }}
 				transition={{ duration: reduce ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
+				onClick={(e) => {
+					if (e.target instanceof Element && e.target.closest('a'))
+						setOpen(false);
+				}}
 				onFocus={() => setHidden(false)}
 				onBlur={(e) => {
 					// only when focus moves on to the page, not when it is lost
@@ -133,6 +143,7 @@ export function Header() {
 					id={MENU_ID}
 					aria-label="Menu"
 					hidden={!open}
+					data-lenis-prevent
 					className="sheet absolute top-full right-5 left-5 mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto p-3 sm:left-auto sm:w-72 md:right-10 lg:hidden"
 				>
 					<ul>
@@ -143,7 +154,6 @@ export function Header() {
 							>
 								<a
 									href={item.href}
-									onClick={() => setOpen(false)}
 									className="flex min-h-12 items-center rounded-md px-3 text-lg font-semibold hover:bg-sun/40 focus-visible:-outline-offset-2"
 								>
 									{item.label}

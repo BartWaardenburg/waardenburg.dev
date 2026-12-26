@@ -74,8 +74,8 @@ function CategoryBar({
 }
 
 /** The result of the example scan as text: the animated card starts at zero. */
-const scanSummary = `Score ${overall} out of 100, grade ${grade}. ${iar.categories
-	.map((c) => `${c.name}: ${c.score}`)
+const scanSummary = `Example scan of ${iar.scanUrl}: score ${overall} out of 100, grade ${grade}. ${iar.categories
+	.map((c) => `${c.name}, ${c.weight}% of the score: ${c.score}`)
 	.join('. ')}.`;
 
 function ScanCard({ drive }: { drive: MotionValue<number> }) {
@@ -139,7 +139,7 @@ function ScanCard({ drive }: { drive: MotionValue<number> }) {
 					</div>
 				</div>
 				<div className="min-w-0">
-					<motion.p className="text-sm font-semibold whitespace-nowrap text-muted">
+					<motion.p className="text-sm font-semibold wrap-anywhere text-muted">
 						{status}
 					</motion.p>
 					<div className="mt-1 flex items-baseline gap-3">
@@ -190,7 +190,7 @@ export function AgentReady() {
 		>
 			<PaintLight />
 			<div className="mx-auto max-w-[1440px]">
-				<div className="grid gap-12 lg:grid-cols-[1fr_29rem] lg:gap-16">
+				<div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_29rem]">
 					<div className="flex flex-col">
 						<h2
 							id="iar-title"
