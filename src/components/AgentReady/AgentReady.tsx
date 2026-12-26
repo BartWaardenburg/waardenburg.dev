@@ -73,6 +73,11 @@ function CategoryBar({
 	);
 }
 
+/** The result of the example scan as text: the animated card starts at zero. */
+const scanSummary = `Example scan of ${iar.scanUrl}: score ${overall} out of 100, grade ${grade}. ${iar.categories
+	.map((c) => `${c.name}, ${c.weight}% of the score: ${c.score}`)
+	.join('. ')}.`;
+
 function ScanCard({ drive }: { drive: MotionValue<number> }) {
 	const url = useTransform(drive, (v) =>
 		iar.scanUrl.slice(
@@ -97,11 +102,15 @@ function ScanCard({ drive }: { drive: MotionValue<number> }) {
 
 	return (
 		<div className="sheet relative w-full p-6 md:p-8">
-			<div className="flex items-center gap-3 rounded-lg bg-ink px-4 py-3 font-mono text-xs text-cream">
+			<p className="sr-only">{scanSummary}</p>
+			<div
+				aria-hidden
+				className="flex items-center gap-3 rounded-lg bg-ink px-4 py-3 font-mono text-xs text-cream"
+			>
 				<span className="text-cream/60">URL</span>
 				<motion.span className="caret truncate">{url}</motion.span>
 			</div>
-			<div className="mt-7 flex items-center gap-6">
+			<div aria-hidden className="mt-7 flex items-center gap-6">
 				<div className="relative size-28 shrink-0">
 					<svg viewBox="0 0 120 120" className="size-full -rotate-90">
 						<circle
@@ -130,7 +139,7 @@ function ScanCard({ drive }: { drive: MotionValue<number> }) {
 					</div>
 				</div>
 				<div className="min-w-0">
-					<motion.p className="text-sm font-semibold whitespace-nowrap text-muted">
+					<motion.p className="text-sm font-semibold wrap-anywhere text-muted">
 						{status}
 					</motion.p>
 					<div className="mt-1 flex items-baseline gap-3">
@@ -144,7 +153,7 @@ function ScanCard({ drive }: { drive: MotionValue<number> }) {
 					</div>
 				</div>
 			</div>
-			<ul className="mt-7 space-y-4">
+			<ul aria-hidden className="mt-7 space-y-4">
 				{iar.categories.map((c, i) => (
 					<CategoryBar key={c.name} drive={drive} i={i} {...c} />
 				))}
@@ -181,7 +190,7 @@ export function AgentReady() {
 		>
 			<PaintLight />
 			<div className="mx-auto max-w-[1440px]">
-				<div className="grid gap-12 lg:grid-cols-[1fr_29rem] lg:gap-16">
+				<div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_29rem]">
 					<div className="flex flex-col">
 						<h2
 							id="iar-title"

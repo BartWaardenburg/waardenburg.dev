@@ -51,8 +51,15 @@ export function Counter({
 
 	return (
 		<span ref={ref} className={`tabular-nums ${className ?? ''}`}>
-			{fmt(shown, format, decimals)}
-			{suffix}
+			{/* a screen reader gets the real number, not the rolling one */}
+			<span className="sr-only">
+				{fmt(value, format, decimals)}
+				{suffix}
+			</span>
+			<span aria-hidden>
+				{fmt(shown, format, decimals)}
+				{suffix}
+			</span>
 		</span>
 	);
 }
