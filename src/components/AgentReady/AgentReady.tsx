@@ -73,6 +73,11 @@ function CategoryBar({
 	);
 }
 
+/** The result of the example scan as text: the animated card starts at zero. */
+const scanSummary = `Score ${overall} out of 100, grade ${grade}. ${iar.categories
+	.map((c) => `${c.name}: ${c.score}`)
+	.join('. ')}.`;
+
 function ScanCard({ drive }: { drive: MotionValue<number> }) {
 	const url = useTransform(drive, (v) =>
 		iar.scanUrl.slice(
@@ -97,11 +102,15 @@ function ScanCard({ drive }: { drive: MotionValue<number> }) {
 
 	return (
 		<div className="sheet relative w-full p-6 md:p-8">
-			<div className="flex items-center gap-3 rounded-lg bg-ink px-4 py-3 font-mono text-xs text-cream">
+			<p className="sr-only">{scanSummary}</p>
+			<div
+				aria-hidden
+				className="flex items-center gap-3 rounded-lg bg-ink px-4 py-3 font-mono text-xs text-cream"
+			>
 				<span className="text-cream/60">URL</span>
 				<motion.span className="caret truncate">{url}</motion.span>
 			</div>
-			<div className="mt-7 flex items-center gap-6">
+			<div aria-hidden className="mt-7 flex items-center gap-6">
 				<div className="relative size-28 shrink-0">
 					<svg viewBox="0 0 120 120" className="size-full -rotate-90">
 						<circle
@@ -144,7 +153,7 @@ function ScanCard({ drive }: { drive: MotionValue<number> }) {
 					</div>
 				</div>
 			</div>
-			<ul className="mt-7 space-y-4">
+			<ul aria-hidden className="mt-7 space-y-4">
 				{iar.categories.map((c, i) => (
 					<CategoryBar key={c.name} drive={drive} i={i} {...c} />
 				))}

@@ -33,13 +33,15 @@ export function Contact() {
 	};
 
 	return (
-		<section
+		<footer
 			id="contact"
-			aria-labelledby="contact-title"
 			className="paint brushed wash-soil flex min-h-[80svh] flex-col justify-between px-5 pt-32 pb-8 md:px-10 md:pt-44"
 		>
 			<PaintLight />
-			<div className="mx-auto grid w-full max-w-[1440px] gap-x-12 gap-y-14 lg:grid-cols-[1fr_auto] lg:items-end">
+			<section
+				aria-labelledby="contact-title"
+				className="mx-auto grid w-full max-w-[1440px] gap-x-12 gap-y-14 lg:grid-cols-[1fr_auto] lg:items-end"
+			>
 				<div>
 					<h2
 						id="contact-title"
@@ -94,13 +96,13 @@ export function Contact() {
 					sizes="(min-width: 1024px) 480px, 260px"
 					className="h-56 w-auto justify-self-end sm:h-72 lg:h-[26rem]"
 				/>
-			</div>
+			</section>
 
-			<footer className="mx-auto mt-24 w-full max-w-[1440px] border-t border-line pt-6 text-sm text-muted">
+			<div className="mx-auto mt-24 w-full max-w-[1440px] border-t border-line pt-6 text-sm text-muted">
 				<p>
 					© {new Date().getFullYear()} {site.name} · {site.location}
 				</p>
-			</footer>
-		</section>
+			</div>
+		</footer>
 	);
 }

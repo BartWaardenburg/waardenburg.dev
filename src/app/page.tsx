@@ -36,8 +36,8 @@ export default async function HomePage() {
 				<Talks />
 				<Career />
 				<Clients />
-				<Contact />
 			</main>
+			<Contact />
 			<RevealObserver />
 			<PaintLightDriver />
 		</>
