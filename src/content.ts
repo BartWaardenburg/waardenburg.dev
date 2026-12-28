@@ -21,11 +21,11 @@ export const nav = [
 
 export const hero = {
 	title: 'I build and maintain software factories, and share what holds up.',
-	lede: 'Creator of Fallow and Fallow Cloud (Rust on Oxc). Focused on spec-driven and AI-driven development backed by deterministic verification. Speaker from meetups to dotJS. Twelve years of leading and shipping web platforms before that.',
+	lede: 'Creator of Fallow and Fallow Cloud (Rust on Oxc). Focused on AI-driven development backed by deterministic verification. Speaker from meetups to dotJS. Twelve years of leading and shipping web platforms before that.',
 };
 
 export const manifesto =
-	'For twelve years I led and built web platforms, design systems, and government portals, from ANWB to the Ministry of Health. When coding agents started writing code faster than teams could verify it, I started building the tools and workflows for software factories: spec-driven development, deterministic checks, and production runtime verification. I build them in the open, and I explain what works from a stage, in docs, and in the terminal.';
+	'For twelve years I led and built web platforms, design systems, and government portals, from ANWB to the Ministry of Health. When coding agents started writing code faster than teams could verify it, I started building the tools and workflows for software factories: AI-driven development, deterministic checks, and production runtime verification. I build them in the open, and I explain what works from a stage, in docs, and in the terminal.';
 
 export const fallow = {
 	name: 'Fallow',
