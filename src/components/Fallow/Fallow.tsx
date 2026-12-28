@@ -90,10 +90,11 @@ export function Fallow({ stats }: { stats: Stats }) {
 
 				<dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:mt-20 md:grid-cols-4">
 					{numbers.map((s) => (
-						<div key={s.l} className="border-t-2 border-fg pt-4">
-							<dt className="sr-only">{s.l}</dt>
+						<div key={s.l} className="flex flex-col border-t-2 border-fg pt-4">
+							<dt className="order-last mt-2 text-sm font-medium text-muted">
+								{s.l}
+							</dt>
 							<dd className="display text-5xl md:text-6xl">{s.v}</dd>
-							<dd className="mt-2 text-sm font-medium text-muted">{s.l}</dd>
 						</div>
 					))}
 				</dl>

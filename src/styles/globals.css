@@ -15,7 +15,7 @@
 	--color-forest: #1e5141;
 	--color-pine: #123f30;
 	--color-sage: #a9b76a;
-	--color-clay: #b4532a;
+	--color-clay: #ab4d26;
 	--color-sun: #f6c453;
 	--color-timber: #a87748;
 	--color-soil: #3b271d;
@@ -56,6 +56,11 @@
 	a {
 		color: inherit;
 		text-decoration: none;
+	}
+
+	/* a control that gets focus scrolls clear of the fixed header */
+	:where(a, button) {
+		scroll-margin-block: 5.5rem 1rem;
 	}
 }
 
@@ -248,7 +253,8 @@ html.lenis body {
 		--color-fg: #f4ecdc;
 		--color-accent: var(--color-sun);
 		/* derived colours do not follow a new --color-fg on their own */
-		--color-muted: color-mix(in srgb, var(--color-fg) 76%, transparent);
+		/* the relief of the dark paint has light ridges, so muted text needs more strength */
+		--color-muted: color-mix(in srgb, var(--color-fg) 88%, transparent);
 		--color-line: color-mix(in srgb, var(--color-fg) 18%, transparent);
 		color: var(--color-fg);
 	}
@@ -437,8 +443,8 @@ html.lenis body {
 }
 .scroll-word {
 	opacity: clamp(
-		0.32,
-		calc(0.32 + (var(--p, 1) * (var(--n) + 4) - var(--i)) * 0.2),
+		0.55,
+		calc(0.55 + (var(--p, 1) * (var(--n) + 4) - var(--i)) * 0.2),
 		1
 	);
 }
@@ -452,6 +458,22 @@ html.lenis body {
 	vertical-align: -0.2em;
 	background: var(--color-sun);
 	opacity: 0.9;
+}
+
+/* Forced colours remove the paint, so painted letters and logos use the text colour. */
+@media (forced-colors: active) {
+	.painted {
+		background: none;
+		color: CanvasText;
+		-webkit-text-fill-color: CanvasText;
+	}
+	.paint-logo {
+		forced-color-adjust: none;
+		background: CanvasText;
+	}
+	.btn {
+		border: 1px solid ButtonText;
+	}
 }
 
 /* The painting in a band drifts a little while the band crosses the screen. */
