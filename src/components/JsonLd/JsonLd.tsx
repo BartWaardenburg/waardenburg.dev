@@ -6,7 +6,7 @@ const personSchema: WithContext<Person> = {
 	name: 'Bart Waardenburg',
 	url: 'https://waardenburg.dev',
 	image: 'https://waardenburg.dev/og-image.png',
-	jobTitle: 'Creator of Fallow · Developer tools engineer',
+	jobTitle: 'Creator of Fallow · Software Factories & Developer Tools',
 	address: {
 		'@type': 'PostalAddress',
 		addressLocality: 'The Hague',
@@ -20,11 +20,14 @@ const personSchema: WithContext<Person> = {
 		'https://isagentready.com',
 	],
 	knowsAbout: [
+		'Software factories',
+		'Spec-driven development',
+		'AI-driven development',
+		'CI verification',
 		'Developer tools',
 		'Static analysis',
 		'Rust',
 		'Oxc',
-		'Developer relations',
 		'Answer engine optimization',
 		'Model Context Protocol',
 		'React',
@@ -35,7 +38,6 @@ const personSchema: WithContext<Person> = {
 		'Front-end Development',
 		'Full-stack Development',
 		'Web Performance',
-		'Accessibility',
 	],
 };
 
@@ -46,7 +48,7 @@ const websiteSchema: WithContext<WebSite> = {
 	alternateName: 'waardenburg.dev',
 	url: 'https://waardenburg.dev',
 	description:
-		'Bart Waardenburg builds developer tools (Fallow, IsAgentReady), speaks at conferences like dotJS, and has shipped for the web for twelve years.',
+		'Bart Waardenburg builds and maintains software factories and developer tools (Fallow, Fallow Cloud, IsAgentReady), speaks at conferences like dotJS, and has shipped for the web for twelve years.',
 	author: {
 		'@type': 'Person',
 		name: 'Bart Waardenburg',

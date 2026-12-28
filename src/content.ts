@@ -7,7 +7,8 @@ export const site = {
 	github: 'https://github.com/BartWaardenburg',
 	linkedin: 'https://www.linkedin.com/in/bartwaardenburg',
 	twitter: 'https://x.com/bartwaardenburg',
-	availability: 'Building Fallow · open to DevRel & developer-tools roles',
+	availability:
+		'Building Fallow & Fallow Cloud · Talks, workshops & advisory on software factories',
 };
 
 export const nav = [
@@ -19,12 +20,12 @@ export const nav = [
 ];
 
 export const hero = {
-	title: 'I build developer tools, and I teach people how to use them.',
-	lede: 'Creator of Fallow, the Rust-powered codebase analyzer for TypeScript and JavaScript, built on Oxc. Builder of IsAgentReady. Twelve years of shipping for the web before that.',
+	title: 'I build and maintain software factories, and share what holds up.',
+	lede: 'Creator of Fallow and Fallow Cloud (Rust on Oxc). Focused on spec-driven and AI-driven development backed by deterministic verification. Speaker from meetups to dotJS. Twelve years of leading and shipping web platforms before that.',
 };
 
 export const manifesto =
-	'For twelve years I built the web for other people: design systems, government portals, and apps hundreds of thousands of people use every day. Along the way I kept reaching for tools that did not exist yet. So now I build them, in the open, and I explain them from a stage, in docs, and in the terminal.';
+	'For twelve years I led and built web platforms, design systems, and government portals, from ANWB to the Ministry of Health. When coding agents started writing code faster than teams could verify it, I started building the tools and workflows for software factories: spec-driven development, deterministic checks, and production runtime verification. I build them in the open, and I explain what works from a stage, in docs, and in the terminal.';
 
 export const fallow = {
 	name: 'Fallow',
