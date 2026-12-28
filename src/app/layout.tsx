@@ -4,9 +4,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { display, mono } from '@/fonts';
 import '@/styles/globals.css';
 
-const title = 'Bart Waardenburg · Developer tools, talks & teaching';
+const title = 'Bart Waardenburg · Software factories, developer tools & talks';
 const description =
-	'Creator of Fallow, the Rust-powered codebase analyzer for TypeScript and JavaScript built on Oxc, and builder of IsAgentReady. Speaker at dotJS. Twelve years of shipping for the web.';
+	'Creator of Fallow and Fallow Cloud, building and maintaining software factories with spec-driven and AI-driven development backed by deterministic verification. Speaker at dotJS. Twelve years of shipping for the web.';
 
 export const metadata: Metadata = {
 	title: {
@@ -17,10 +17,13 @@ export const metadata: Metadata = {
 	keywords: [
 		'Bart Waardenburg',
 		'Fallow',
+		'Fallow Cloud',
 		'IsAgentReady',
+		'software factories',
+		'spec-driven development',
+		'AI-driven development',
+		'deterministic verification',
 		'developer tools',
-		'developer relations',
-		'DevRel',
 		'Oxc',
 		'Rust',
 		'TypeScript',

@@ -56,8 +56,9 @@ export function Contact() {
 							{site.availability}
 						</p>
 						<p className="mt-4 max-w-xl text-lg text-muted">
-							DevRel, developer tools, growth engineering, or a hard tooling
-							problem you want explained well. I would love to hear about it.
+							Conference talks, workshops, or advisory on building and
+							maintaining software factories, spec-driven development, and
+							deterministic verification. I would love to hear about it.
 						</p>
 						<div className="mt-10 flex flex-wrap items-center gap-4">
 							<a href={`mailto:${site.email}`} className="btn btn-light">
