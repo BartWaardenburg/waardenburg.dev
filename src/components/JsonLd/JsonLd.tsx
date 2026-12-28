@@ -21,7 +21,6 @@ const personSchema: WithContext<Person> = {
 	],
 	knowsAbout: [
 		'Software factories',
-		'Spec-driven development',
 		'AI-driven development',
 		'CI verification',
 		'Developer tools',

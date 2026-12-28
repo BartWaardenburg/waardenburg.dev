@@ -57,7 +57,7 @@ export function Contact() {
 						</p>
 						<p className="mt-4 max-w-xl text-lg text-muted">
 							Conference talks, workshops, or advisory on building and
-							maintaining software factories, spec-driven development, and
+							maintaining software factories, AI-driven development, and
 							deterministic verification. I would love to hear about it.
 						</p>
 						<div className="mt-10 flex flex-wrap items-center gap-4">

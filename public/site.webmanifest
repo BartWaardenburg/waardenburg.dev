@@ -1,7 +1,7 @@
 {
 	"name": "Bart Waardenburg",
 	"short_name": "BW",
-	"description": "Creator of Fallow and Fallow Cloud, building and maintaining software factories with spec-driven and AI-driven development backed by deterministic verification. Speaker at dotJS. Twelve years of shipping for the web.",
+	"description": "Creator of Fallow and Fallow Cloud, building and maintaining software factories with AI-driven development backed by deterministic verification. Speaker at dotJS. Twelve years of shipping for the web.",
 	"start_url": "/",
 	"id": "/",
 	"display": "standalone",
