@@ -60,7 +60,7 @@ export function Header() {
 						<HallReadout signs={SIGNS} entrance={ENTRANCE} />
 						<a
 							href={`mailto:${site.email}`}
-							className="on-yellow surface px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap outline-offset-2 hover:bg-plaster focus-visible:outline-plaster sm:px-3.5 lg:order-last lg:text-[0.9375rem]"
+							className="on-yellow surface px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap outline-offset-2 transition-colors duration-150 ease-out hover:bg-plaster focus-visible:outline-plaster sm:px-3.5 lg:order-last lg:text-[0.9375rem]"
 						>
 							<span className="max-[23.4rem]:hidden">{site.email}</span>
 							<span className="min-[23.41rem]:hidden">Email</span>

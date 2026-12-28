@@ -102,7 +102,7 @@ export function ScanReport() {
 				<button
 					type="button"
 					onClick={replay}
-					className="key label shrink-0 cursor-pointer border-l-2 border-line px-4 text-yellow -outline-offset-3 hover:bg-yellow hover:text-ink hover:[--focus:var(--color-ink)] motion-reduce:hidden md:px-6"
+					className="key label shrink-0 cursor-pointer border-l-2 border-line px-4 -outline-offset-3 motion-reduce:hidden md:px-6"
 				>
 					Scan again
 				</button>

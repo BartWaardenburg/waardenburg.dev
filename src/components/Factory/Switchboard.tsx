@@ -12,7 +12,8 @@ interface SwitchboardProps {
 /**
  * The switchboard below the drawing: one key per hall, and a readout of the
  * thesis line of the hall that is on. The readout always has the height of its
- * longest text, so the page does not move.
+ * longest text, so the page does not move. A separate line tells screen readers
+ * about the change.
  */
 export function Switchboard({ lines, legend }: SwitchboardProps) {
 	const { active, selected, preview, select } = useHallSwitch();
@@ -24,6 +25,8 @@ export function Switchboard({ lines, legend }: SwitchboardProps) {
 			<div
 				role="group"
 				aria-label="Halls of the factory"
+				// on the group, not on a key: between two keys the hall never goes off
+				onPointerLeave={() => preview(null)}
 				className="grid grid-cols-3 border-b-2 border-line lg:border-r-2 lg:border-b-0"
 			>
 				{HALLS.map((hall) => (
@@ -34,34 +37,34 @@ export function Switchboard({ lines, legend }: SwitchboardProps) {
 						data-on={active === hall ? '' : undefined}
 						onClick={() => select(hall)}
 						onPointerEnter={() => preview(hall)}
-						onPointerLeave={() => preview(null)}
-						className="key display-sm flex min-h-12 cursor-pointer items-center justify-center gap-2.5 px-3 text-lg tracking-[0.02em] -outline-offset-3 not-first:border-l-2 not-first:border-line data-on:bg-yellow data-on:text-ink data-on:[--focus:var(--color-ink)] sm:text-xl lg:px-6"
+						className="key display-sm flex min-h-12 cursor-pointer items-center justify-center gap-2.5 px-3 text-lg tracking-[0.02em] -outline-offset-3 not-first:border-l-2 not-first:border-line [--key-text:var(--color-daylight)] sm:text-xl lg:px-6"
 					>
 						<span className="lamp" data-on={active === hall ? '' : undefined} />
 						{hall}
 					</button>
 				))}
 			</div>
-			<div className="grid px-4 py-3.5 *:col-start-1 *:row-start-1 md:px-6">
-				{[{ title: '', body: legend }, ...lines].map((sizer) => (
-					<p key={sizer.title} aria-hidden className="invisible">
-						<span className="display-sm block text-xl">{sizer.title}</span>
-						<span className="block max-w-[52rem] text-[0.9375rem]">
-							{sizer.body}
-						</span>
-					</p>
-				))}
-				<p aria-live="polite">
-					<span key={index} className="teletype block">
-						{line && (
-							<span className="display-sm block text-xl text-yellow">
-								{line.title}
+			<div className="px-4 py-3.5 md:px-6">
+				<div aria-hidden className="readout">
+					{[{ title: '', body: legend }, ...lines].map((text, i) => (
+						<p
+							key={text.title}
+							data-line
+							data-on={i === index + 1 ? '' : undefined}
+						>
+							{text.title && (
+								<span className="display-sm block text-xl text-yellow">
+									{text.title}
+								</span>
+							)}
+							<span className="block max-w-[52rem] text-[0.9375rem]">
+								{text.body}
 							</span>
-						)}
-						<span className="block max-w-[52rem] text-[0.9375rem]">
-							{line ? line.body : legend}
-						</span>
-					</span>
+						</p>
+					))}
+				</div>
+				<p aria-live="polite" className="sr-only">
+					{line ? `${line.title}. ${line.body}` : legend}
 				</p>
 			</div>
 		</div>

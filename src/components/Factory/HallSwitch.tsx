@@ -4,7 +4,7 @@ import { createContext, use, useMemo, useState, type ReactNode } from 'react';
 
 /** The halls of the factory drawing, in the order of the thesis. */
 export const HALLS = ['agents', 'checks', 'runtime'] as const;
-type HallName = (typeof HALLS)[number];
+export type HallName = (typeof HALLS)[number];
 
 interface HallSwitch {
 	/** The hall that is on: the hall under the pointer, or else the selected hall. */

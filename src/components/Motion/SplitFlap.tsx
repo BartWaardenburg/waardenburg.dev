@@ -1,7 +1,9 @@
 'use client';
 
-import { animate, useInView, useReducedMotion } from 'motion/react';
+import { animate, useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
+
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 /** The time of one flap. */
@@ -38,7 +40,7 @@ export function SplitFlap({
 	className = 'inline-block',
 }: SplitFlapProps) {
 	const ref = useRef<HTMLSpanElement>(null);
-	const reduce = useReducedMotion();
+	const reduce = usePrefersReducedMotion();
 	const inView = useInView(ref, { once: true, margin: '0px 0px -8% 0px' });
 	const [frame, setFrame] = useState<string | null>(null);
 	/** The text that the board shows. A board that is on the screen at the start does not turn. */

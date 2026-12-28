@@ -36,7 +36,7 @@ export function Contact() {
 			<p data-reveal="shutter" className="mt-10 md:mt-14">
 				<a
 					href={`mailto:${site.email}`}
-					className="display fit block w-fit [--em:9.5] text-yellow hover:text-plaster"
+					className="display fit block w-fit [--em:9.5] text-yellow transition-colors duration-150 ease-out hover:text-plaster"
 				>
 					{site.email}
 				</a>
@@ -53,12 +53,9 @@ export function Contact() {
 							<li key={hall.href} className="break-inside-avoid">
 								<a
 									href={hall.href}
-									className="row group flex items-baseline gap-4 border-b border-line py-2.5 -outline-offset-3"
+									className="row flex items-baseline gap-4 border-b border-line py-2.5 -outline-offset-3"
 								>
-									<span
-										lang="nl"
-										className="display-sm w-24 text-2xl text-yellow group-hover:text-ink group-focus-visible:text-ink"
-									>
+									<span lang="nl" className="row-sign display-sm w-24 text-2xl">
 										{hall.sign}
 									</span>
 									<span>{hall.label}</span>

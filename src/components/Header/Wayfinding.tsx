@@ -1,10 +1,11 @@
 'use client';
 
-import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import { motion, useScroll, useSpring } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 
 import { SplitFlap } from '@/components/Motion/SplitFlap';
 import { useActiveSection } from '@/lib/useActiveSection';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
@@ -53,7 +54,7 @@ export function NavLinks({ items }: { items: readonly NavItem[] }) {
 					<a
 						href={item.href}
 						aria-current={item === current ? 'location' : undefined}
-						className="block py-2 font-medium whitespace-nowrap -outline-offset-2 hover:text-yellow aria-[current]:text-yellow"
+						className="block py-2 font-medium whitespace-nowrap -outline-offset-2 transition-colors duration-150 ease-out hover:text-yellow aria-[current]:text-yellow"
 					>
 						{item.label}
 					</a>
@@ -101,7 +102,7 @@ export function HallReadout({ signs, entrance }: HallReadoutProps) {
 
 /** A hairline on the bottom edge of the header. It shows how far the page is scrolled. */
 export function ProgressRail() {
-	const reduce = useReducedMotion();
+	const reduce = usePrefersReducedMotion();
 	const { scrollYProgress } = useScroll();
 	const eased = useSpring(scrollYProgress, {
 		stiffness: 240,

@@ -4,10 +4,11 @@ import {
 	animate,
 	useInView,
 	useMotionValue,
-	useReducedMotion,
 	type MotionValue,
 } from 'motion/react';
 import { useCallback, useEffect, useState, type RefObject } from 'react';
+
+import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 interface Replay {
 	/** From 0 to 1. */
@@ -25,7 +26,7 @@ export function useReplay(
 	duration: number,
 ): Replay {
 	const progress = useMotionValue(1);
-	const reduce = useReducedMotion();
+	const reduce = usePrefersReducedMotion();
 	const inView = useInView(ref, { once: true, margin: '0px 0px -15% 0px' });
 	const [run, setRun] = useState(0);
 

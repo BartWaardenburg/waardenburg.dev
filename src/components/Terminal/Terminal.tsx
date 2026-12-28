@@ -67,7 +67,7 @@ export function Terminal({ lines, title = 'zsh: fallow' }: TerminalProps) {
 				<button
 					type="button"
 					onClick={replay}
-					className="key label cursor-pointer border-l-2 border-line px-4 text-yellow -outline-offset-3 hover:bg-yellow hover:text-ink hover:[--focus:var(--color-ink)] motion-reduce:hidden md:px-6"
+					className="key label cursor-pointer border-l-2 border-line px-4 -outline-offset-3 motion-reduce:hidden md:px-6"
 				>
 					Run again
 				</button>
