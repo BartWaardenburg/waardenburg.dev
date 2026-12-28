@@ -1,4 +1,4 @@
-// Turns the logo files in public/logos into alpha masks, so the page can paint them.
+// Turns the logo files in public/logos into alpha masks, so the page can show them in one colour.
 // Each mask is a white shape on a transparent ground, trimmed to the logo.
 // Run: node scripts/generate-logo-masks.mjs
 import { mkdir, readdir, writeFile } from 'node:fs/promises';
@@ -6,7 +6,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const SRC = 'public/logos';
-const OUT = 'public/logos/paint';
+const OUT = 'public/logos/mono';
 const HEIGHT = 240;
 const WHITE = 232;
 const SOFT = 40;
@@ -61,7 +61,7 @@ for (const file of files) {
 	await writeFile(path.join(OUT, `${name}.png`), out.data);
 	entries.push({
 		key: `/logos/${file}`,
-		src: `/logos/paint/${name}.png`,
+		src: `/logos/mono/${name}.png`,
 		ratio: Number((out.info.width / out.info.height).toFixed(3)),
 	});
 }

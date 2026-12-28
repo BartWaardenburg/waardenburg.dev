@@ -1,1 +1,0 @@
-export { PaintedBand } from './PaintedBand';

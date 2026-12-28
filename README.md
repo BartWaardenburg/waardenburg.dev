@@ -1,8 +1,8 @@
 # waardenburg.dev
 
-Personal site of Bart Waardenburg: developer tools (Fallow, IsAgentReady), talks and career.
+Personal site of Bart Waardenburg: developer tools (Fallow, Fallow Cloud, IsAgentReady), talks and career.
 
-Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, Motion and Lenis. The page is styled as one oil painting: an allotment garden in the hero, then paint washes that go from the sky down to the soil.
+Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Motion. The page is styled as a Dutch modernist factory. `DESIGN.md` documents the design system.
 
 ## Development
 
@@ -21,8 +21,9 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 - `pnpm type-check` - Run TypeScript type checking
 - `pnpm lint` - Run Oxlint
 - `pnpm format` - Format code with Prettier
-- `pnpm generate:favicons` - Make the favicons and app icons from `scripts/art/icon.jpg`
-- `pnpm generate:logo-masks` - Make the paint masks for the logos from `public/logos`
+- `pnpm generate:favicons` - Make the favicons and app icons from `scripts/art/icon.svg`
+- `pnpm generate:social` - Make the Open Graph and Twitter images from `scripts/art`
+- `pnpm generate:logo-masks` - Make the one-colour masks for the client logos from `public/logos`
 
 ## Editing content
 

@@ -1,92 +1,66 @@
-'use client';
+import type { CSSProperties } from 'react';
 
-import {
-	motion,
-	useReducedMotion,
-	useScroll,
-	useTransform,
-} from 'motion/react';
-import Image from 'next/image';
-import { useRef } from 'react';
-
-import allotment from '@/assets/allotment.jpg';
-import { Arrow } from '@/components/Arrow';
-import { SplitWords } from '@/components/Motion';
+import { RatingPlate } from '@/components/RatingPlate';
 import { hero, site } from '@/content';
-import { PaintLight } from '@/components/PaintLight';
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { HeroBridge } from './HeroBridge';
 
+/**
+ * The first band. Its entrance is CSS that plays when the page opens: the lines of
+ * the headline come up behind a mask, the rule draws, the bridge comes in, and the
+ * plate is stamped cell by cell.
+ */
 export function Hero() {
-	const ref = useRef<HTMLElement>(null);
-	const reduce = useReducedMotion();
-	const { scrollYProgress } = useScroll({
-		target: ref,
-		offset: ['start start', 'end start'],
-	});
-	// the painting falls behind the text as the page moves on
-	const paintingY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
-	const copyY = useTransform(scrollYProgress, [0, 1], ['0%', '-18%']);
-
 	return (
 		<section
-			id="top"
-			ref={ref}
-			className="paint wash-sky isolate flex min-h-[min(100svh,1080px)] flex-col overflow-hidden px-5 pt-28 pb-[clamp(300px,34vw,430px)] md:px-10 md:pt-36"
+			aria-labelledby="hero-title"
+			className="on-yellow band overflow-clip border-t-0"
 		>
-			<PaintLight className="[mask-image:linear-gradient(black_16%,transparent_42%)]" />
-			{/* the painting stands on the bottom edge; its sky fades into the wash above it */}
-			<motion.div
-				aria-hidden
-				style={reduce ? {} : { y: paintingY }}
-				className="absolute inset-x-0 bottom-0 -z-20 h-[min(86%,118vw)] [mask-image:linear-gradient(to_bottom,transparent,black_24%)]"
-			>
-				<Image
-					src={allotment}
-					alt=""
-					fill
-					priority
-					placeholder="blur"
-					sizes="(max-aspect-ratio: 2/1) 205vh, 100vw"
-					className="object-cover object-[82%_100%]"
-				/>
-			</motion.div>
-
-			<motion.div
-				style={reduce ? {} : { y: copyY }}
-				className="mx-auto w-full max-w-[1440px]"
-			>
-				<h1 className="display -ml-[0.04em] text-[clamp(5rem,15.5vw,11.5rem)] leading-[0.82]">
-					<span className="sr-only">{site.name}: </span>
-					<SplitWords text="Build." immediate className="block" />
-					<SplitWords
-						text="*Teach.*"
-						immediate
-						delay={0.12}
-						accentClassName="ink-meadow"
-						className="block"
+			<div className="bays relative pt-10 pb-14 md:pt-11 md:pb-16">
+				<div className="relative pb-8 text-[clamp(3rem,17cqw,5.5rem)] md:pb-9 md:text-[min(10.6cqw,9.6rem,max(16svh,6rem))]">
+					<HeroBridge />
+					<h1
+						id="hero-title"
+						className="display hero-title relative text-[1em]"
+					>
+						<span className="sr-only">{site.name}: </span>
+						{hero.titleLines.map((line, i) => (
+							<span
+								key={line}
+								className="hero-line md:block"
+								style={{ '--i': i } as CSSProperties}
+							>
+								<span>{line} </span>
+							</span>
+						))}
+					</h1>
+					<span
+						aria-hidden
+						className="load-draw absolute inset-x-0 bottom-0 h-[3px] origin-left bg-rule [--at:380ms]"
 					/>
-				</h1>
-				<motion.div
-					initial={reduce ? false : { opacity: 0, y: 18 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 1, delay: 0.45, ease: EASE }}
-					className="max-w-[34rem]"
-				>
-					<p className="mt-6 text-[clamp(1.25rem,1.05rem+0.9vw,1.75rem)] leading-[1.25] font-semibold tracking-[-0.015em] text-balance">
-						{hero.title}
-					</p>
-					<p className="mt-4 max-w-md text-pretty">{hero.lede}</p>
-					<div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-						<a href="#fallow" className="btn">
-							See Fallow
-						</a>
-						<a href="#contact" className="stroke-link">
-							Get in touch <Arrow />
-						</a>
+				</div>
+
+				<div className="mt-8 grid gap-10 md:mt-8 lg:grid-cols-[5fr_7fr] lg:gap-14">
+					<div>
+						<p className="load-rise max-w-[36rem] text-lg leading-[1.5] font-medium text-pretty [--at:480ms] md:text-xl">
+							{hero.lede}
+						</p>
+						<div className="load-rise mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 [--at:580ms]">
+							<a href="#fallow" className="btn">
+								See Fallow
+							</a>
+							<a href="#dotjs" className="link">
+								Watch the dotJS talk
+							</a>
+						</div>
 					</div>
-				</motion.div>
-			</motion.div>
+					<RatingPlate
+						items={hero.plate}
+						enter="load"
+						className="self-start sm:grid-cols-2"
+					/>
+				</div>
+			</div>
 		</section>
 	);
 }

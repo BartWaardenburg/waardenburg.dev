@@ -13,15 +13,16 @@ pnpm format       # Format code with Prettier
 pnpm format:check # Check code formatting
 
 # Generated assets (run after a change of the source)
-pnpm generate:favicons   # Favicons and app icons, from scripts/art/icon.jpg
-pnpm generate:logo-masks # Paint masks for the logos, from public/logos
+pnpm generate:favicons   # Favicons and app icons, from scripts/art/icon.svg
+pnpm generate:social     # Open Graph and Twitter images, from scripts/art
+pnpm generate:logo-masks # One-colour masks for the client logos, from public/logos
 ```
 
 Before you report a change as done, run `pnpm lint`, `pnpm type-check` and `pnpm format:check`. CI runs these plus `pnpm build`.
 
 ## Architecture
 
-This is a Next.js 16 personal website: a single page, styled as an oil painting.
+This is a Next.js 16 personal website: a single page, styled as a Dutch modernist factory (Van Nelle Fabriek and BINK36). Read `DESIGN.md` before you change the look.
 
 **Stack:**
 
@@ -29,7 +30,7 @@ This is a Next.js 16 personal website: a single page, styled as an oil painting.
 - React 19
 - TypeScript 7 with strict mode
 - Tailwind CSS 4 for styling (theme tokens in `src/styles/globals.css`)
-- Motion (`motion/react`) for scroll-linked animation, Lenis for smooth scrolling
+- CSS keyframes for the entrances, and Motion (`motion/react`) for what needs JavaScript: scroll, replay, the header and the split flaps
 - Oxlint for linting, Prettier for formatting
 
 **Directory Structure:**
@@ -37,17 +38,34 @@ This is a Next.js 16 personal website: a single page, styled as an oil painting.
 - `src/app/` - Layout, metadata and the home page (ISR, revalidated daily for live npm/GitHub stats)
 - `src/content.ts` - All copy on the site
 - `src/components/` - One folder per component (`Name/Name.tsx` + `index.ts`)
-- `src/components/Motion/` - Animation primitives. `Reveal` and `SplitWords` are CSS-only and driven by one shared `RevealObserver`; keep them that way so they cost nothing to hydrate
-- `src/assets/` - The paintings and the cut-out props, imported statically so `next/image` knows their size
-- `public/art/` - The paint texture tiles, the letter fills and the brush-stroke edge mask used by the CSS
-- `src/lib/` - Stats fetching, and the generated list of logo masks
+- `public/logos/` - Client logos, and the generated one-colour masks in `mono/`
+- `scripts/art/` - SVG sources of the icons and the social images
+- `src/components/Motion/` - `MotionRoot` (reveals and conveyors), `Odometer` and `SplitFlap`
+- `src/lib/` - Stats fetching, the `useReplay` and `useActiveSection` hooks, and the generated list of logo masks
 - `src/styles/` - Global CSS (includes Tailwind imports)
 
-**How the painted look works:**
+**How the factory look works:**
 
-All of it lives in `src/styles/globals.css`. A section takes `paint` plus one wash class (`wash-sky`, `wash-cloud`, `wash-dawn`, `wash-sage`, `wash-grass`, `wash-clay`, `wash-forest`, `wash-soil`); the washes go from the sky down to the soil. `brushed` adds a row of brush-stroke ends on top of the section. Dark washes and `sheet` (a cream card) set `--color-fg`, and the muted and line colours follow it. `btn`, `stroke-link` and `tag` are the only interface primitives. Headings use `display` (Bricolage Grotesque, narrow and heavy). The words in `*asterisks*` are filled with paint: `painted` plus one `ink-*` class (`ink-meadow`, `ink-plum` and `ink-ember` for light washes, `ink-dusk` for dark ones). `PaintedLogo` shows a company logo as one shape of thick paint; `pnpm generate:logo-masks` makes its masks from `public/logos`.
+All tokens and primitives live in `src/styles/globals.css`. `DESIGN.md` documents them.
 
-Paintings are woven into the page in three ways. `PaintedBand` is a strip of a painting between two sections (see `page.tsx`). `PaintedProp` is a cut-out object with a transparent background that stands in a section. The painted talk covers use the letter fills. Every `paint` section also has a `PaintLight` as a direct child: under the mouse a second pigment (`--glow` of the wash) shows and the relief of the paint gets stronger. One `PaintLightDriver` in `page.tsx` moves it. A new section needs its own `<PaintLight />`.
+- A section is a `Band` with one `material` (`yellow`, `black`, `plaster`, `daylight` or `concrete`). The class `on-<material>` sets the colour roles (`ground`, `fg`, `muted`, `line`, `rule`, `--focus`). Use the roles in components, not the raw colours.
+- For a nested block in another material, add `on-<material> surface`.
+- A `sign` on a `Band` adds the row of windows and the Dutch hall sign. The signs are in `halls` in `src/content.ts`.
+- `display`, `display-sm` and `label` are the type classes. `btn` and `link` are the only controls. `RatingPlate` shows labels with values.
+- `Factory` and `Bridge` draw the halls and the conveyor bridges as SVG geometry. The crates run on a CSS loop, and the scroll speed makes them faster.
+- `useReplay` plays an animation when it is seen, and again on request. The server HTML has the end state, so the page is complete without JavaScript.
+
+**How the motion works:**
+
+`DESIGN.md` has the rules under "Motion". The short version:
+
+- To reveal an element when it enters the screen, add `data-reveal` (`shutter`, `rise`, `wipe`, `row`, `hall`, `factory` or `odometer`). `MotionRoot` sets `data-seen`, and the CSS in `globals.css` plays the animation. Do not use `initial` with `opacity: 0` on a Motion component: the server HTML must be visible.
+- Animate only `transform`, `opacity` and `clip-path`.
+- Put motion CSS inside `prefers-reduced-motion: no-preference`. In JavaScript, read `useReducedMotion()`.
+- Use `ease-out-expo` for an arrival and `ease-detent` for a short travel. Do not add a spring that bounces.
+- A number that counts goes in `Odometer`. Text on a departure board goes in `SplitFlap`. Both keep the real text in the HTML.
+
+**Copy rules:** no em-dashes, no invented numbers. Bart does AI-driven development with deterministic checks; do not describe the work with another method name.
 
 **Path Aliases:**
 

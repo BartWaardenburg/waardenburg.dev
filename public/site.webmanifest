@@ -7,8 +7,8 @@
 	"display": "standalone",
 	"display_override": ["window-controls-overlay", "standalone", "browser"],
 	"orientation": "any",
-	"background_color": "#f6efe1",
-	"theme_color": "#f6efe1",
+	"background_color": "#ffd60a",
+	"theme_color": "#0a0a0a",
 	"categories": ["portfolio", "developer", "technology"],
 	"icons": [
 		{

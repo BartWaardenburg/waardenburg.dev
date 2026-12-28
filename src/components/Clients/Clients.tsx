@@ -1,53 +1,36 @@
-import { SplitWords } from '@/components/Motion';
-import { PaintedLogo } from '@/components/PaintedLogo';
-import { clients, crestLogos } from '@/content';
-import { PaintLight } from '@/components/PaintLight';
+import { CompanyLogo } from '@/components/CompanyLogo';
+import { clients } from '@/content';
 
-// the light paints of the sky, one after the other
-const PAINTS = ['#f4ecdc', '#f6c453', '#f2b8a8', '#cdd89a', '#d3bfec'];
-
-/** The client work: each logo painted on the forest green, with the work next to it. */
+/** The client work. It continues the concrete floor of the archive. */
 export function Clients() {
 	return (
 		<section
 			id="clients"
 			aria-labelledby="clients-title"
-			className="paint wash-forest px-5 pt-16 pb-28 [--wash:linear-gradient(#173d30,#173d30)] md:px-10 md:pt-24 md:pb-40"
+			className="band on-concrete border-t-0"
 		>
-			<PaintLight />
-			<div className="mx-auto max-w-[1440px]">
+			<div className="bays pb-20 md:pb-32">
 				<h2
 					id="clients-title"
-					className="display text-[clamp(3.25rem,8vw,7rem)] leading-[0.86]"
+					data-reveal="shutter"
+					className="display text-[clamp(3.5rem,16cqw,6rem)] lg:text-[min(8cqw,7.25rem)]"
 				>
-					<SplitWords text="Built *for.*" accentClassName="ink-dusk" />
+					Built for
 				</h2>
-				<ul className="mt-12 grid gap-x-16 md:mt-16 lg:grid-cols-2">
-					{clients.map((c, i) => (
+				<ul className="plate mt-8 md:mt-10 lg:grid-cols-2">
+					{clients.map((c) => (
 						<li
 							key={c.name}
-							className="grid gap-x-8 gap-y-5 border-t border-line py-8 sm:grid-cols-[13.5rem_1fr]"
+							data-reveal="wipe"
+							className="grid gap-x-8 gap-y-5 p-5 transition-colors duration-150 hover:bg-plaster sm:grid-cols-[11rem_1fr] md:p-7"
 						>
-							<PaintedLogo
-								logo={c.logo}
-								paint={PAINTS[i % PAINTS.length]}
-								size={3.75}
-								className="max-w-full sm:mt-1"
-							/>
+							<CompanyLogo logo={c.logo} className="sm:mt-1" />
 							<div>
-								{/* a logo that shows the name stands in for the title */}
-								<h3
-									className={
-										crestLogos.has(c.logo) ? 'display mb-1 text-3xl' : 'sr-only'
-									}
-								>
-									{c.name}
-								</h3>
-								<p className="text-sm font-medium text-muted">
-									via {c.via} ·{' '}
-									<span className="font-mono text-xs">{c.years}</span>
+								<h3 className="display-sm text-3xl">{c.name}</h3>
+								<p className="mt-2">{c.what}</p>
+								<p className="mt-3 font-mono text-sm text-muted">
+									via {c.via}, {c.years}
 								</p>
-								<p className="mt-3 text-muted">{c.what}</p>
 							</div>
 						</li>
 					))}

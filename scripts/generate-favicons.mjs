@@ -1,8 +1,8 @@
 /**
- * Makes every favicon and app icon from one painted source image.
+ * Makes every favicon and app icon from one source image.
  *
- * The source, scripts/art/icon.jpg, is a full square: the initials in sunset
- * paint on the forest green. Each kind of icon shows a part of it.
+ * The source, scripts/art/icon.svg, is a full square: the initials in stencil black
+ * on floor yellow, as outlines. Each kind of icon shows a part of it.
  *
  * Run with: pnpm generate:favicons
  */
@@ -13,7 +13,7 @@ import pngToIco from 'png-to-ico';
 import sharp from 'sharp';
 
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
-const SOURCE = path.join(process.cwd(), 'scripts/art/icon.jpg');
+const SOURCE = path.join(process.cwd(), 'scripts/art/icon.svg');
 
 /** The share of the source that an icon shows. A smaller share gives larger letters. */
 const SHARE = {
@@ -21,10 +21,10 @@ const SHARE = {
 	maskable: 1,
 	app: 0.84,
 	// browser tabs are tiny: the letters fill the icon
-	tab: 0.68,
+	tab: 0.74,
 };
 /** The corner radius of an icon with transparent corners, as a share of its size. */
-const CORNER = 0.22;
+const CORNER = 0.06;
 /** Icons of this size and larger are saved with a colour palette. */
 const PALETTE_FROM = 180;
 
@@ -63,7 +63,7 @@ const write = async (name, buffer) => {
 };
 
 const generate = async () => {
-	console.log('Icons from scripts/art/icon.jpg:');
+	console.log('Icons from scripts/art/icon.svg:');
 
 	const tab16 = await icon(16, SHARE.tab, true);
 	const tab32 = await icon(32, SHARE.tab, true);

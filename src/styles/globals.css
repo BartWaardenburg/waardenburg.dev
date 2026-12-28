@@ -1,56 +1,77 @@
 @import 'tailwindcss';
 
+/* The design system is documented in DESIGN.md. */
 @theme {
-	--font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-	--font-mono: var(--font-code), ui-monospace, 'SF Mono', monospace;
+	--font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+	--font-display: var(--font-barlow), 'Arial Narrow', sans-serif;
+	--font-mono: var(--font-jetbrains), ui-monospace, 'SF Mono', monospace;
 
-	/* the palette of the allotment painting, from the sky down to the soil */
-	--color-bg: #f6efe1;
-	--color-fg: #1b1712;
-	--color-muted: color-mix(in srgb, var(--color-fg) 76%, transparent);
-	--color-line: color-mix(in srgb, var(--color-fg) 18%, transparent);
-	--color-accent: #1e5141;
-	--color-cream: #fbf5e8;
-	--color-ink: #1b1712;
-	--color-forest: #1e5141;
-	--color-pine: #123f30;
-	--color-sage: #a9b76a;
-	--color-clay: #b4532a;
-	--color-sun: #f6c453;
-	--color-timber: #a87748;
-	--color-soil: #3b271d;
+	/* only the factory palette exists */
+	--color-*: initial;
+	--color-yellow: #ffd60a;
+	--color-ink: #0a0a0a;
+	--color-plaster: #ffffff;
+	--color-daylight: #f7f6f2;
+	--color-concrete: #e4e3dd;
+	--color-fault: #e03a2e;
 
+	/* roles: each band sets them again (see .band-*) */
+	--color-ground: #f7f6f2;
+	--color-fg: #0a0a0a;
+	--color-muted: #45474a;
+	--color-line: #c5c4bc;
+	--color-rule: #0a0a0a;
+
+	/* motion: `out-expo` for an arrival, `detent` for a short travel with a hard stop */
 	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-detent: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+	--gutter: 1rem;
+	--container: 90rem;
+	/* the part of the header that stays on screen */
+	--header: 2.75rem;
+}
+@media (min-width: 40rem) {
+	:root {
+		--gutter: 2rem;
+	}
+}
+@media (min-width: 64rem) {
+	:root {
+		--gutter: 3rem;
+		--header: 4.25rem;
+	}
 }
 
 @layer base {
 	html {
-		background: var(--color-bg);
+		background: var(--color-ink);
 		color: var(--color-fg);
 		color-scheme: light;
-		scrollbar-color: var(--color-forest) var(--color-bg);
+		scroll-padding-top: var(--header);
+		scrollbar-color: var(--color-yellow) var(--color-ink);
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 		text-rendering: optimizeLegibility;
 	}
 
 	body {
-		background: var(--color-bg);
+		background: var(--color-daylight);
 		font-family: var(--font-sans);
-		font-optical-sizing: auto;
 		line-height: 1.55;
 		overflow-x: clip;
 	}
 
 	::selection {
-		background: var(--color-sun);
-		color: var(--color-ink);
+		background: var(--color-ink);
+		color: var(--color-yellow);
 	}
 
 	:focus-visible {
-		outline: 2.5px solid var(--color-fg);
-		outline-offset: 4px;
-		border-radius: 6px;
+		outline: 3px solid var(--focus, var(--color-ink));
+		outline-offset: 3px;
 	}
 
 	a {
@@ -59,416 +80,723 @@
 	}
 }
 
-/* Lenis */
-html.lenis,
-html.lenis body {
-	height: auto;
-}
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-	overflow: clip;
-}
-.lenis [data-lenis-prevent] {
-	overscroll-behavior: contain;
-}
-
 /* Components sit below the utilities, so a utility class can always adjust them. */
 @layer components {
-	/* Poster headings: heavy, narrow, sentence case */
-	.display {
-		font-family: var(--font-sans);
+	/*
+	 * Bands. The page is a walk through the factory: each band is one full-width
+	 * floor in one material. A band sets the roles; everything inside reads them.
+	 */
+	.band,
+	.surface {
+		background: var(--color-ground);
+		color: var(--color-fg);
+	}
+	.band {
+		position: relative;
+		container-type: inline-size;
+		border-top: 3px solid var(--color-ink);
+	}
+	.on-yellow {
+		--color-ground: var(--color-yellow);
+		--color-fg: var(--color-ink);
+		--color-muted: var(--color-ink);
+		--color-line: #b89a00;
+		--color-rule: var(--color-ink);
+		--focus: var(--color-ink);
+	}
+	.on-black {
+		--color-ground: var(--color-ink);
+		--color-fg: var(--color-daylight);
+		--color-muted: #b5b5ae;
+		--color-line: #2a2a27;
+		--color-rule: var(--color-yellow);
+		--focus: var(--color-yellow);
+	}
+	.on-black ::selection {
+		background: var(--color-yellow);
+		color: var(--color-ink);
+	}
+	.on-plaster,
+	.on-daylight,
+	.on-concrete {
+		--color-fg: var(--color-ink);
+		--color-muted: #45474a;
+		--color-line: #c5c4bc;
+		--color-rule: var(--color-ink);
+		--focus: var(--color-ink);
+	}
+	.on-plaster {
+		--color-ground: var(--color-plaster);
+	}
+	.on-daylight {
+		--color-ground: var(--color-daylight);
+	}
+	.on-concrete {
+		--color-ground: var(--color-concrete);
+		--color-line: #a9a89f;
+	}
+
+	.bays {
+		width: 100%;
+		max-width: var(--container);
+		margin-inline: auto;
+		padding-inline: var(--gutter);
+	}
+
+	/*
+	 * The clerestory: the row of windows at the top of a band. Its mullions stand on
+	 * the bay lines of the container. The line of a tile is its left edge, so half a
+	 * bay of offset puts a mullion in the centre of the band.
+	 */
+	.clerestory {
+		--bays: 2;
+		--bay: calc(
+			(min(100cqw, var(--container)) - 2 * var(--gutter)) / var(--bays)
+		);
+		position: relative;
+		height: clamp(5.5rem, 9cqw, 8rem);
+		overflow: clip;
+		background-image:
+			linear-gradient(90deg, var(--color-line) 1px, transparent 1px),
+			linear-gradient(var(--color-line) 1px, transparent 1px);
+		background-size:
+			var(--bay) 100%,
+			100% 50%;
+		background-position:
+			calc(50% + var(--bay) / 2) 0,
+			0 0;
+		border-bottom: 1px solid var(--color-line);
+	}
+	/* Poured concrete has panel joints and the four holes of the formwork ties. */
+	.on-concrete .clerestory {
+		--hole: radial-gradient(circle, var(--color-line) 3px, transparent 3.5px);
+		background-image:
+			linear-gradient(90deg, var(--color-line) 1px, transparent 1px),
+			var(--hole), var(--hole);
+		background-size:
+			var(--bay) 100%,
+			var(--bay) 50%,
+			var(--bay) 50%;
+		background-position:
+			calc(50% + var(--bay) / 2) 0,
+			calc(50% + 1.5rem) 0,
+			calc(50% - 1.5rem) 0;
+	}
+	@container (min-width: 64rem) {
+		.clerestory {
+			--bays: 6;
+		}
+	}
+
+	/* A hall sign hangs from the top of its band, on the right. */
+	.hall-sign {
+		position: relative;
+		z-index: 1;
+		display: inline-block;
+		padding: 0.34em 0.5em 0.3em;
+		background: var(--sign-bg, var(--color-ink));
+		color: var(--sign-fg, var(--color-yellow));
+		font-family: var(--font-display);
+		font-size: clamp(1.75rem, 3.4cqw, 3rem);
 		font-weight: 800;
-		font-stretch: 76%;
+		letter-spacing: 0.01em;
+		line-height: 1;
+		text-transform: uppercase;
+	}
+	.on-black .hall-sign {
+		--sign-bg: var(--color-yellow);
+		--sign-fg: var(--color-ink);
+	}
+
+	/* Signage type */
+	.display {
+		font-family: var(--font-display);
+		font-weight: 800;
 		letter-spacing: -0.02em;
-		line-height: 0.9;
+		line-height: 0.88;
+		text-transform: uppercase;
 		text-wrap: balance;
 	}
+	/* One word or address that fills the container. `--em` is its width in em. */
+	.fit {
+		font-size: calc(
+			(min(100cqw, var(--container)) - 2 * var(--gutter)) / var(--em)
+		);
+		white-space: nowrap;
+	}
+	.display-sm {
+		font-family: var(--font-display);
+		font-weight: 700;
+		letter-spacing: -0.005em;
+		line-height: 1;
+		text-transform: uppercase;
+	}
+	/* The label on a plate, above a value. Never above a heading. */
+	.label {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		line-height: 1.4;
+		text-transform: uppercase;
+	}
+
+	/* A machine rating plate. The gaps between the cells are the rules. */
+	.plate {
+		display: grid;
+		gap: 3px;
+		padding: 3px;
+		background: var(--color-rule);
+	}
+	.plate > * {
+		background: var(--color-ground);
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6em;
+		min-height: 3.25rem;
+		padding: 0.6em 1.3em;
+		border: 3px solid var(--color-fg);
+		background: var(--color-fg);
+		color: var(--color-ground);
+		font-weight: 700;
+		line-height: 1.2;
+		cursor: pointer;
+		transition:
+			background-color 0.15s ease,
+			color 0.15s ease,
+			transform 0.18s var(--ease-detent);
+	}
+	.btn:hover {
+		background: var(--color-ground);
+		color: var(--color-fg);
+	}
+	/* The press: the key goes down fast and comes back on the detent. */
+	.btn:active {
+		transform: translateY(3px);
+		transition-duration: 0.15s, 0.15s, 0.04s;
+	}
+	.btn svg,
+	.link svg,
+	.row svg {
+		transition: transform 0.2s var(--ease-detent);
+	}
+	.btn:hover svg,
+	.link:hover svg {
+		transform: translate(0.12em, -0.12em);
+	}
+	.on-black .btn {
+		border-color: var(--color-yellow);
+		background: var(--color-yellow);
+		color: var(--color-ink);
+	}
+	.on-black .btn:hover {
+		background: var(--color-ink);
+		color: var(--color-yellow);
+	}
+
+	.link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45em;
+		min-height: 1.75rem;
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.3em;
+		cursor: pointer;
+	}
+	/* The spread makes the plate a little larger than the text. It takes no space. */
+	.link:hover {
+		background: var(--color-fg);
+		box-shadow: 0 0 0 0.22em var(--color-fg);
+		color: var(--color-ground);
+		text-decoration-color: transparent;
+	}
 
 	/*
-	 * Painted surfaces. A section picks a wash; the paint texture lies on top of it.
-	 * `brushed` adds a row of brush-stroke ends that overlap the section above.
+	 * A rule that can be drawn. It is the top edge of a row, as a separate layer, so
+	 * the reveal can draw it from left to right.
 	 */
-	.paint {
+	.ruled {
 		position: relative;
-		/* its own stacking context, so the paint light can lie under the content */
-		isolation: isolate;
-		background-color: var(--bg);
-		background-image: url('/art/impasto-soft.webp'), var(--wash);
-		background-blend-mode: soft-light, normal;
-		background-size:
-			448px,
-			100% 100%;
 	}
-	.brushed::before {
+	.ruled::before {
 		content: '';
 		position: absolute;
-		inset: auto 0 calc(100% - 1px);
-		z-index: 2;
-		height: clamp(20px, 3vw, 44px);
-		pointer-events: none;
-		background-color: var(--top);
-		background-image: url('/art/impasto-soft.webp');
-		background-blend-mode: soft-light;
-		background-size: 448px;
-		-webkit-mask: url('/art/edge.svg') var(--edge-x, 0) 0 / 1200px 100% repeat-x;
-		mask: url('/art/edge.svg') var(--edge-x, 0) 0 / 1200px 100% repeat-x;
+		inset: 0 0 auto;
+		height: var(--rule-w, 2px);
+		background: var(--color-rule);
+		transform-origin: left;
 	}
-	.wash-sky {
-		--glow: #f2c4dc;
-		--bg: #cfaad2;
-		--wash: linear-gradient(180deg, #c3a2d6 0%, #cfaad2 16%, #dab2d2 40%);
-	}
-	.wash-cloud {
-		--glow: #f6cdab;
-		--bg: #f6efe1;
-		--top: #f6efe1;
-		--wash: linear-gradient(#f6efe1, #f6efe1);
-	}
-	.wash-dawn {
-		--glow: #fbe6a6;
-		--bg: #f6d9bd;
-		--top: #f7e6d4;
-		--wash: linear-gradient(180deg, #f7e6d4 0%, #f6d9bd 55%, #f3cba6 100%);
-		--edge-x: -410px;
-	}
-	.wash-sage {
-		--glow: #c3d588;
-		--bg: #dde0b3;
-		--top: #e6e6c2;
-		--wash: linear-gradient(180deg, #e6e6c2 0%, #d5dba4 100%);
-		--edge-x: -820px;
-	}
-	.wash-grass {
-		--glow: #e6ec9f;
-		--bg: #c6d090;
-		--wash: linear-gradient(180deg, #d5dba4 0%, #b7c57c 100%);
-	}
-	.wash-clay {
-		--glow: #f8cda4;
-		--bg: #e3a983;
-		--top: #eab894;
-		--wash: linear-gradient(180deg, #eab894 0%, #dc9a72 100%);
-		--edge-x: -230px;
-	}
-	.wash-forest {
-		--glow: #245c46;
-		--bg: #1c4838;
-		--top: #2b5c47;
-		--wash: linear-gradient(180deg, #2b5c47 0%, #1c4838 60%, #173d30 100%);
-		--edge-x: -640px;
-	}
-	.wash-soil {
-		--glow: #5c3a2a;
-		--bg: #2e1d15;
-		--top: #4a3024;
-		--wash: linear-gradient(180deg, #4a3024 0%, #2e1d15 50%, #20140e 100%);
-		--edge-x: -980px;
-	}
+
 	/*
-	 * The paint light (see PaintLight). Under the mouse, a second pigment shows and
-	 * the relief of the paint gets stronger. `--glow` is the pigment of each wash.
+	 * A row that answers the pointer: the floor marking runs in from the left and
+	 * the arrow moves out. The row itself stands still.
 	 */
-	.paint-light {
+	.row {
+		position: relative;
+		isolation: isolate;
+	}
+	.row::after {
+		content: '';
+		position: absolute;
+		/* the marking runs a little past the text on both sides */
+		inset: 0 calc(var(--bleed, 0.5rem) * -1);
+		z-index: -1;
+		background: var(--row-mark, var(--color-yellow));
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.22s var(--ease-detent);
+	}
+	.row:has(:focus-visible)::after,
+	.row:focus-visible::after {
+		transform: scaleX(1);
+	}
+	.row:has(:focus-visible),
+	.row:focus-visible {
+		--color-fg: var(--color-ink);
+		--color-muted: var(--color-ink);
+		--focus: var(--color-ink);
+		color: var(--color-ink);
+	}
+	@media (hover: hover) {
+		.row:hover::after {
+			transform: scaleX(1);
+		}
+		.row:hover {
+			--color-fg: var(--color-ink);
+			--color-muted: var(--color-ink);
+			--focus: var(--color-ink);
+			color: var(--color-ink);
+		}
+		.row:hover :not(.link) > svg {
+			transform: translate(0.2em, -0.2em);
+		}
+	}
+	/* A row that is on without the pointer: the line of the hall that is on. */
+	.row[data-on]::after {
+		transform: scaleX(1);
+	}
+	.row[data-on] {
+		--color-fg: var(--color-ink);
+		--color-muted: var(--color-ink);
+		--focus: var(--color-ink);
+		color: var(--color-ink);
+	}
+	/* One link that covers its whole row. */
+	.row-link::after {
+		content: '';
 		position: absolute;
 		inset: 0;
-		z-index: -1;
-		overflow: hidden;
-		pointer-events: none;
-		opacity: 0;
-		transition: opacity 0.6s var(--ease-out-expo);
-	}
-	.paint-light.is-on {
-		opacity: 1;
-	}
-	.paint-light i {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 34rem;
-		aspect-ratio: 1;
-		background-color: var(--glow);
-		background-image: url('/art/impasto-strong.webp');
-		background-blend-mode: overlay;
-		background-size: 448px;
-		-webkit-mask-image: radial-gradient(
-			closest-side,
-			#000 0%,
-			rgb(0 0 0 / 0.55) 42%,
-			transparent 100%
-		);
-		mask-image: radial-gradient(
-			closest-side,
-			#000 0%,
-			rgb(0 0 0 / 0.55) 42%,
-			transparent 100%
-		);
-		will-change: transform;
-	}
-	.paint-light i:nth-child(2) {
-		width: 24rem;
-	}
-	.paint-light i:nth-child(3) {
-		width: 15rem;
-	}
-
-	/* A strip of a painting between two sections (see PaintedBand). */
-	.painted-band {
-		position: relative;
-		isolation: isolate;
-		overflow: clip;
-		height: clamp(210px, 33vw, 480px);
-		background-color: var(--from);
-	}
-	.painted-band::before {
-		content: '';
-		position: absolute;
-		inset: -1px 0 auto;
-		z-index: 1;
-		height: clamp(20px, 3vw, 44px);
-		background-color: var(--from);
-		background-image: url('/art/impasto-soft.webp');
-		background-blend-mode: soft-light;
-		background-size: 448px;
-		-webkit-mask: url('/art/edge.svg') -530px 0 / 1200px 100% repeat-x;
-		mask: url('/art/edge.svg') -530px 0 / 1200px 100% repeat-x;
-		scale: 1 -1;
-	}
-	.painted-band-drift {
-		position: absolute;
-		inset: -9% 0;
-	}
-	.painted-prop {
-		display: block;
-		filter: drop-shadow(0 14px 12px rgb(40 26 12 / 0.28));
-	}
-
-	/* dark washes turn the text and its helpers light */
-	.wash-forest,
-	.wash-soil,
-	.on-dark {
-		--color-fg: #f4ecdc;
-		--color-accent: var(--color-sun);
-		/* derived colours do not follow a new --color-fg on their own */
-		--color-muted: color-mix(in srgb, var(--color-fg) 76%, transparent);
-		--color-line: color-mix(in srgb, var(--color-fg) 18%, transparent);
-		color: var(--color-fg);
-	}
-
-	/* A cream sheet of paper on a painted surface. Always dark text. */
-	.sheet {
-		--color-fg: var(--color-ink);
-		--color-accent: var(--color-forest);
-		--color-muted: color-mix(in srgb, var(--color-fg) 76%, transparent);
-		--color-line: color-mix(in srgb, var(--color-fg) 18%, transparent);
-		color: var(--color-fg);
-		background-color: var(--color-cream);
-		background-image: url('/art/impasto-soft.webp');
-		background-blend-mode: soft-light;
-		background-size: 448px;
-		border-radius: 14px;
-		box-shadow: 0 22px 34px -24px rgb(54 30 12 / 0.6);
-	}
-	a.sheet {
-		transition:
-			transform 0.35s var(--ease-out-expo),
-			box-shadow 0.35s var(--ease-out-expo);
-	}
-	a.sheet:hover {
-		transform: translateY(-4px) rotate(-0.4deg);
-		box-shadow: 0 30px 40px -24px rgb(54 30 12 / 0.65);
 	}
 
 	/*
-	 * Letters filled with paint: `painted` plus one `ink-*` class.
-	 * The padding keeps ascenders and descenders inside the painted area.
+	 * An odometer. Each digit is a wheel with the digits 0 to 9 two times. The wheel
+	 * stands on its digit in the HTML, so the value is there without the animation.
 	 */
-	.painted {
-		display: inline-block;
-		padding: 0.14em 0.1em 0.16em;
-		margin: -0.14em -0.1em -0.16em;
-		background-color: var(--ink);
-		background-size: cover;
-		background-position: center;
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
-		-webkit-text-fill-color: transparent;
+	.odo {
+		display: inline-flex;
+		font-variant-numeric: tabular-nums;
 	}
-	/* dark paints, for light washes */
-	.ink-meadow {
-		--ink: #2c4f2b;
-		background-image: url('/art/fill-meadow.webp');
+	.odo > span {
+		display: block;
+		height: 1lh;
 	}
-	.ink-plum {
-		--ink: #5a1f55;
-		background-image: url('/art/fill-plum.webp');
+	.odo-digit {
+		overflow: clip;
 	}
-	.ink-ember {
-		--ink: #8f3115;
-		background-image: url('/art/fill-ember.webp');
+	.odo-wheel {
+		display: block;
+		transform: translateY(calc((var(--digit) + 10) * -5%));
 	}
-	/* a light paint, for the forest and soil washes */
-	.ink-dusk {
-		--ink: #f6c9b4;
-		background-image: url('/art/fill-dusk.webp');
+	.odo-wheel > span {
+		display: block;
+		height: 1lh;
 	}
 
-	/* A logo as one shape of thick paint. `--logo` is the mask, `--paint` the colour. */
-	.paint-logo {
+	/* A key of a switchboard. It goes down under the finger. */
+	.key {
+		transition: transform 0.18s var(--ease-detent);
+	}
+	.key:active {
+		transform: translateY(2px);
+		transition-duration: 0.04s;
+	}
+
+	/*
+	 * A date stamp. In a row that is not a link, the pointer does not mark the row:
+	 * it only stamps the date.
+	 */
+	.stamp {
+		position: relative;
+		isolation: isolate;
+		width: fit-content;
+	}
+	.stamp::before {
+		content: '';
+		position: absolute;
+		inset: -0.14em -0.32em -0.1em;
+		z-index: -1;
+		background: var(--color-ink);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.2s var(--ease-detent);
+	}
+	@media (hover: hover) {
+		.group:hover .stamp {
+			color: var(--color-yellow);
+		}
+		.group:hover .stamp::before {
+			transform: scaleX(1);
+		}
+		/* the value of a plate cell goes down a little, like a stamped digit */
+		.plate > * > dd {
+			transition: transform 0.14s var(--ease-detent);
+		}
+		.plate > *:hover > dd {
+			transform: translateY(2px);
+		}
+	}
+
+	/* A lamp: a small square that is on or off. */
+	.lamp {
+		display: inline-block;
+		width: 0.625rem;
+		height: 0.625rem;
+		flex: none;
+		background: var(--color-line);
+	}
+	.lamp[data-on] {
+		background: var(--color-yellow);
+	}
+	/* on a yellow ground, the lamp that is on is black */
+	[data-on] > .lamp[data-on],
+	.on-yellow > .lamp[data-on] {
+		background: var(--color-ink);
+	}
+
+	/* A company logo as one flat shape in the text colour. */
+	.company-logo {
 		display: block;
-		background-color: var(--paint, var(--color-fg));
-		background-image: url('/art/impasto-strong.webp');
-		background-blend-mode: soft-light;
-		background-size: 200px;
+		max-width: 100%;
+		background: currentColor;
 		-webkit-mask: var(--logo) left center / contain no-repeat;
 		mask: var(--logo) left center / contain no-repeat;
 	}
 
-	/* Buttons are one loaded brush stroke */
-	.btn {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.6em;
-		min-height: 3.25rem;
-		padding: 0.7em 1.5em;
-		font-weight: 700;
-		font-size: 1.05rem;
-		letter-spacing: -0.01em;
-		white-space: nowrap;
-		cursor: pointer;
-		color: var(--btn-fg, var(--color-cream));
-		background-color: var(--btn-bg, var(--color-forest));
-		background-image: url('/art/impasto-strong.webp');
-		background-blend-mode: soft-light;
-		background-size: 240px;
-		border-radius: 1.9rem 1.5rem 1.8rem 1.4rem / 1.5rem 1.9rem 1.4rem 1.8rem;
-		box-shadow: 0 12px 18px -12px rgb(40 26 12 / 0.75);
-		transition:
-			transform 0.3s var(--ease-out-expo),
-			background-color 0.3s ease,
-			box-shadow 0.3s var(--ease-out-expo);
-	}
-	.btn:hover {
-		transform: translateY(-2px) rotate(-0.8deg);
-		background-color: var(--btn-bg-hover, var(--color-pine));
-		box-shadow: 0 18px 22px -14px rgb(40 26 12 / 0.8);
-	}
-	.btn:active {
-		transform: translateY(0) scale(0.98);
-	}
-	.btn-ink {
-		--btn-bg: var(--color-ink);
-		--btn-bg-hover: var(--color-forest);
-	}
-	.btn-light {
-		--btn-bg: var(--color-cream);
-		--btn-bg-hover: var(--color-sun);
-		--btn-fg: var(--color-ink);
-	}
-	.btn-sm {
-		min-height: 2.6rem;
-		padding: 0.45em 1.15em;
-		font-size: 0.95rem;
-	}
-	.btn svg,
-	.stroke-link svg {
-		transition: transform 0.3s var(--ease-out-expo);
-	}
-	.btn:hover svg,
-	.stroke-link:hover svg {
-		transform: translate(2px, -2px);
-	}
-
-	/* Text links: a thin stroke that fills in like a highlighter */
-	.stroke-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4em;
-		font-weight: 600;
-		background-image: linear-gradient(
-			var(--stroke, var(--color-sun)),
-			var(--stroke, var(--color-sun))
-		);
-		background-repeat: no-repeat;
-		background-position: 0 100%;
-		background-size: 100% 0.16em;
-		transition: background-size 0.3s var(--ease-out-expo);
-	}
-	.stroke-link:hover {
-		background-size: 100% 100%;
-		color: var(--color-ink);
-	}
-
-	/* Small plain labels for stacks and tags */
-	.tag {
+	.caret::after {
+		content: '';
 		display: inline-block;
-		border: 1px solid var(--color-line);
-		border-radius: 999px;
-		padding: 0.2em 0.8em;
-		font-size: 0.8125rem;
-		font-weight: 500;
-		line-height: 1.5;
+		width: 0.55em;
+		height: 1.1em;
+		margin-right: -0.55em;
+		vertical-align: -0.2em;
+		background: var(--color-yellow);
 	}
 }
 
-/* Scroll reveals (see RevealObserver). Content stays visible without JS. */
-.sw-mask {
-	/* room on every side so overhanging glyphs are never cut, without changing layout */
-	display: inline-block;
-	overflow: hidden;
-	padding: 0.14em 0.12em 0.16em;
-	margin: -0.14em -0.12em -0.16em;
-	vertical-align: top;
-}
-.sw-word {
-	display: inline-block;
-	transition: transform 1s var(--ease-out-expo) var(--wd, 0s);
-}
-.js [data-reveal-words]:not(.is-in) .sw-word {
-	transform: translateY(110%) rotate(4deg);
-}
-.js [data-reveal] {
-	transition:
-		opacity 0.9s var(--ease-out-expo) var(--rd, 0s),
-		transform 0.9s var(--ease-out-expo) var(--rd, 0s);
-}
-.js [data-reveal]:not(.is-in) {
-	opacity: 0;
-	transform: translateY(var(--ry, 24px));
-}
-.scroll-word {
-	opacity: clamp(
-		0.32,
-		calc(0.32 + (var(--p, 1) * (var(--n) + 4) - var(--i)) * 0.2),
-		1
-	);
-}
-
-.caret::after {
-	content: '';
-	display: inline-block;
-	width: 0.55em;
-	height: 1.1em;
-	margin-left: 2px;
-	vertical-align: -0.2em;
-	background: var(--color-sun);
-	opacity: 0.9;
-}
-
-/* The painting in a band drifts a little while the band crosses the screen. */
-@supports (animation-timeline: view()) {
-	@media (prefers-reduced-motion: no-preference) {
-		.painted-band-drift {
-			animation: band-drift linear both;
-			animation-timeline: view();
-		}
+/*
+ * Motion. The factory works like its machines: shutters, conveyors, detents,
+ * odometers and split-flap boards. Three rules hold everywhere:
+ *
+ * 1. The HTML has the end state. An animation plays from a hidden state, it never
+ *    waits in one. Without JavaScript the page is complete and still.
+ * 2. Only `transform`, `opacity` and `clip-path` move.
+ * 3. All of it is inside `prefers-reduced-motion: no-preference`.
+ *
+ * `MotionRoot` sets `data-motion` on the root and `data-seen="in"` on each
+ * `[data-reveal]` element that enters the screen.
+ */
+@keyframes conveyor {
+	to {
+		transform: translate(var(--dx), var(--dy));
 	}
 }
-@keyframes band-drift {
+@keyframes line-up {
 	from {
-		transform: translateY(-7%);
+		transform: translateY(118%);
+	}
+}
+/* The bridge of the hero comes in from the right. Its bottom edge stays cut on the rule. */
+@keyframes bridge-in {
+	from {
+		clip-path: inset(-50% 0 0 100%);
 	}
 	to {
-		transform: translateY(7%);
+		clip-path: inset(-50% 0 0 0);
+	}
+}
+@keyframes shutter {
+	from {
+		clip-path: inset(0 0 100% 0);
+		transform: translateY(0.22em);
+	}
+	to {
+		clip-path: inset(-15% -5% -30% -5%);
+		transform: none;
+	}
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(1.1rem);
+	}
+}
+@keyframes wipe {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0 -1% 0 0);
+	}
+}
+@keyframes draw {
+	from {
+		transform: scaleX(0);
+	}
+}
+/* The sign falls on its hangers, hits the stop and settles. */
+@keyframes sign-drop {
+	0% {
+		transform: translateY(-112%);
+		animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6);
+	}
+	62% {
+		transform: translateY(0);
+		animation-timing-function: cubic-bezier(0, 0, 0.3, 1);
+	}
+	78% {
+		transform: translateY(-7%);
+		animation-timing-function: cubic-bezier(0.5, 0, 1, 1);
+	}
+	100% {
+		transform: none;
+	}
+}
+@keyframes beam {
+	from {
+		opacity: 1;
+		transform: translateX(-160%) skewX(-24deg);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(720%) skewX(-24deg);
+	}
+}
+@keyframes hall-rise {
+	from {
+		clip-path: inset(100% -2% -2% -2%);
+	}
+	to {
+		clip-path: inset(-2%);
+	}
+}
+/* A tube light: it flickers two times before it stays on. */
+@keyframes lamp-on {
+	0% {
+		opacity: 0;
+	}
+	18% {
+		opacity: 1;
+	}
+	36% {
+		opacity: 0.2;
+	}
+	58% {
+		opacity: 1;
+	}
+	72% {
+		opacity: 0.55;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+@keyframes flap {
+	from {
+		transform: rotateX(-88deg);
+	}
+}
+@keyframes odo-roll {
+	from {
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	/* The conveyor runs at one speed. `MotionRoot` adds the speed of the scroll. */
+	.crates {
+		animation: conveyor var(--loop, 3s) linear infinite;
+	}
+	.factory-view[data-idle] .crates {
+		animation-play-state: paused;
+	}
+
+	/*
+	 * The hero plays when the page opens. It is CSS only, so it does not wait for
+	 * the JavaScript.
+	 */
+	.hero-title {
+		animation: shutter 0.9s var(--ease-out-expo) 60ms backwards;
+	}
+	@media (min-width: 48rem) {
+		.hero-title {
+			animation: none;
+		}
+		.hero-line {
+			clip-path: inset(-0.12em -0.1em -0.18em);
+		}
+		.hero-line > span {
+			display: block;
+			animation: line-up 0.85s var(--ease-out-expo) calc(var(--i) * 95ms + 60ms)
+				backwards;
+		}
+	}
+	.hero-bridge {
+		animation: bridge-in 0.9s var(--ease-out-expo) 0.28s backwards;
+	}
+	.load-rise {
+		animation: rise 0.7s var(--ease-out-expo) var(--at, 0ms) backwards;
+	}
+	.load-wipe {
+		animation: wipe 0.5s var(--ease-detent) var(--at, 0ms) backwards;
+	}
+	.load-draw {
+		animation: draw 0.9s var(--ease-out-expo) var(--at, 0ms) backwards;
+	}
+
+	/* Reveals: the state before the element is seen, and the animation at that moment. */
+	html[data-motion]
+		:is(
+			[data-reveal='shutter'],
+			[data-reveal='rise'],
+			[data-reveal='wipe']
+		):not([data-seen]) {
+		opacity: 0;
+	}
+	[data-seen='in'] {
+		--delay: calc(var(--d, 0) * 70ms + var(--at, 0ms));
+	}
+	[data-reveal='shutter'][data-seen='in'] {
+		animation: shutter 0.8s var(--ease-out-expo) var(--delay) backwards;
+	}
+	[data-reveal='rise'][data-seen='in'] {
+		animation: rise 0.7s var(--ease-out-expo) var(--delay) backwards;
+	}
+	[data-reveal='wipe'][data-seen='in'] {
+		animation: wipe 0.55s var(--ease-detent) var(--delay) backwards;
+	}
+
+	/* A part of a revealed element that follows it, a moment later. */
+	[data-seen='in'] [data-follow='shutter'] {
+		animation: shutter 0.8s var(--ease-out-expo) calc(var(--delay) + 240ms)
+			backwards;
+	}
+
+	/* A row: its rule draws first, then its content comes up. */
+	html[data-motion] [data-reveal='row']:not([data-seen])::before {
+		transform: scaleX(0);
+	}
+	html[data-motion] [data-reveal='row']:not([data-seen]) > * {
+		opacity: 0;
+	}
+	[data-reveal='row'][data-seen='in']::before {
+		animation: draw 0.7s var(--ease-detent) var(--delay) backwards;
+	}
+	[data-reveal='row'][data-seen='in'] > * {
+		animation: rise 0.6s var(--ease-out-expo) calc(var(--delay) + 120ms)
+			backwards;
+	}
+
+	/* A hall opens: the sign drops on its stop and daylight crosses the glass. */
+	html[data-motion] [data-reveal='hall']:not([data-seen]) .hall-sign {
+		transform: translateY(-112%);
+	}
+	[data-reveal='hall'][data-seen='in'] .hall-sign {
+		animation: sign-drop 0.55s 0.12s backwards;
+	}
+	[data-reveal='hall'][data-seen='in']::after {
+		content: '';
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: 16%;
+		background: linear-gradient(
+			90deg,
+			var(--beam) 0 58%,
+			transparent 58% 74%,
+			var(--beam) 74%
+		);
+		animation: beam 1.15s var(--ease-detent) 0.15s both;
+		pointer-events: none;
+	}
+	.clerestory {
+		--beam: rgb(255 255 255 / 0.6);
+	}
+	.on-black .clerestory {
+		--beam: rgb(255 255 255 / 0.12);
+	}
+
+	/* The factory drawing: each hall rises floor by floor, then its bridge crosses. */
+	html[data-motion] [data-reveal='factory']:not([data-seen]) :is(.hall, .span) {
+		opacity: 0;
+	}
+	[data-reveal='factory'][data-seen='in'] .hall {
+		animation: hall-rise calc(var(--steps) * 55ms) steps(var(--steps), jump-end)
+			calc(var(--n) * 520ms) backwards;
+	}
+	[data-reveal='factory'][data-seen='in'] .span {
+		animation: wipe 0.36s linear calc(var(--n) * 520ms + 400ms) backwards;
+	}
+	.lamp-new {
+		animation: lamp-on 0.4s step-end;
+	}
+	.flood > rect {
+		animation: lamp-on 0.34s step-end calc(var(--k) * 16ms) backwards;
+	}
+
+	/* The odometer: the wheels turn to their digit. The right wheel turns longest. */
+	html[data-motion] [data-reveal='odometer']:not([data-seen]) .odo-wheel {
+		transform: translateY(0);
+	}
+	[data-reveal='odometer'][data-seen='in'] .odo-wheel {
+		animation: odo-roll calc(0.9s + var(--n) * 0.22s) var(--ease-out-expo)
+			var(--delay) backwards;
+	}
+
+	.caret-blink::after {
+		animation: blink 1.06s step-end infinite;
+	}
+	/* One line comes out of the printer, one character at a time. */
+	.teletype {
+		animation: wipe 0.34s steps(30, jump-end) backwards;
+	}
+	/* One flap of a split-flap board falls over. */
+	.flap {
+		transform-origin: 50% 0;
+		animation: flap 0.24s var(--ease-detent) backwards;
+	}
+}
+
+/* The header shows both rows while the keyboard is inside it on a narrow screen. */
+@media (max-width: 63.99rem) {
+	html:has(.site-header :focus-visible) {
+		--header: 6.25rem;
+	}
+	.site-header:has(:focus-visible) {
+		top: 0;
 	}
 }
 
@@ -479,6 +807,5 @@ html.lenis body {
 		animation-duration: 0.001ms !important;
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.001ms !important;
-		scroll-behavior: auto !important;
 	}
 }
