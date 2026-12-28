@@ -1,141 +1,107 @@
 import { Arrow } from '@/components/Arrow';
-import { Counter, Reveal, SplitWords } from '@/components/Motion';
+import { Band } from '@/components/Band';
+import { RatingPlate } from '@/components/RatingPlate';
 import { Terminal } from '@/components/Terminal';
-import { fallow } from '@/content';
+import { fallow, halls } from '@/content';
+import { external } from '@/lib/external';
 import type { Stats } from '@/lib/stats';
-import { PaintLight } from '@/components/PaintLight';
 
-const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
-
-/**
- * The raised bed: a timber frame around bare soil, like the fallow beds in the painting.
- * The terminal and the list of findings are planted in it.
- */
-function Bed() {
-	return (
-		<div className="rounded-[18px] bg-timber bg-[url('/art/impasto-strong.webp')] bg-[length:260px] p-2.5 bg-blend-soft-light shadow-[0_34px_50px_-30px_rgb(54_30_12/0.8)] md:p-3.5">
-			<div className="on-dark grid gap-8 rounded-[10px] bg-soil bg-[url('/art/impasto-strong.webp')] bg-[length:320px] p-4 bg-blend-soft-light sm:p-6 lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:p-10">
-				<Terminal lines={fallow.terminal} />
-				<div className="lg:py-2">
-					<h3 className="display text-3xl md:text-4xl">What one run reports</h3>
-					<ul className="mt-6">
-						{fallow.finds.map((f) => (
-							<li
-								key={f.name}
-								className="border-t border-line py-3.5 first:border-t-0"
-							>
-								<span className="font-bold text-sun">{f.name}.</span>{' '}
-								<span className="text-muted">{f.body}</span>
-							</li>
-						))}
-					</ul>
-				</div>
-			</div>
-		</div>
-	);
-}
+const compact = new Intl.NumberFormat('en', {
+	notation: 'compact',
+	maximumFractionDigits: 1,
+});
 
 export function Fallow({ stats }: { stats: Stats }) {
-	const numbers = [
+	const readings = [
 		{
-			v: <Counter value={stats.fallowDownloads} format="compact" />,
-			l: 'npm downloads last month',
+			label: 'npm, last 30 days',
+			value: compact.format(stats.fallowDownloads),
 		},
-		{
-			v: <Counter value={stats.fallowStars} format="compact" />,
-			l: 'GitHub stars',
-		},
-		{ v: <Counter value={100} suffix="+" />, l: 'framework plugins' },
-		{ v: <Counter value={74} suffix=" ms" />, l: 'to analyze preact' },
+		{ label: 'GitHub stars', value: compact.format(stats.fallowStars) },
+		{ label: 'Framework plugins', value: '100+' },
+		{ label: 'Kinds of findings', value: String(fallow.finds.length) },
 	];
 
 	return (
-		<section
+		<Band
 			id="fallow"
-			aria-labelledby="fallow-title"
-			className="paint brushed wash-dawn px-5 py-28 md:px-10 md:py-40"
+			material="plaster"
+			labelledBy="fallow-title"
+			sign={halls.fallow.sign}
 		>
-			<PaintLight />
-			<div className="mx-auto max-w-[1440px]">
-				<div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
-					<div>
-						<h2
-							id="fallow-title"
-							className="display text-[clamp(4.5rem,13vw,10rem)] leading-[0.82]"
-						>
-							<SplitWords text={fallow.name} />
-						</h2>
-						<p className="mt-5 max-w-2xl text-2xl leading-tight font-semibold tracking-tight text-balance md:text-3xl">
-							{fallow.tagline}
-						</p>
-					</div>
-					<Reveal>
-						<p className="max-w-xl text-lg leading-relaxed text-muted">
-							{fallow.intro}
-						</p>
-						<div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-							<a href={fallow.url} {...external} className="btn">
-								fallow.tools <Arrow />
-							</a>
-							<a href={fallow.repo} {...external} className="stroke-link">
-								Star on GitHub <Arrow />
-							</a>
-						</div>
-					</Reveal>
-				</div>
-
-				<div className="mt-16 md:mt-20">
-					<Bed />
-				</div>
-
-				<dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:mt-20 md:grid-cols-4">
-					{numbers.map((s) => (
-						<div key={s.l} className="border-t-2 border-fg pt-4">
-							<dt className="sr-only">{s.l}</dt>
-							<dd className="display text-5xl md:text-6xl">{s.v}</dd>
-							<dd className="mt-2 text-sm font-medium text-muted">{s.l}</dd>
-						</div>
-					))}
-				</dl>
-
-				<ol className="mt-20 grid gap-x-12 gap-y-10 md:mt-28 md:grid-cols-3">
-					{fallow.steps.map((step, i) => (
-						<Reveal as="li" key={step.title} delay={i * 0.08}>
-							<h3 className="display text-3xl md:text-4xl">{step.title}</h3>
-							<p className="mt-4 max-w-md text-muted">{step.body}</p>
-						</Reveal>
-					))}
-				</ol>
-
-				<ul
-					aria-label="Where Fallow runs"
-					className="mt-12 flex flex-wrap gap-2"
+			<div className="grid gap-x-14 gap-y-8 lg:grid-cols-[7fr_5fr] lg:items-end">
+				<h2
+					id="fallow-title"
+					data-reveal="shutter"
+					className="display fit leading-[0.8] [--em:2.9] lg:text-[min(21cqw,19rem)]"
 				>
-					{fallow.integrations.map((item) => (
-						<li key={item} className="tag">
-							{item}
-						</li>
-					))}
-				</ul>
-
-				<ul className="mt-16 grid gap-5 md:mt-20 lg:grid-cols-3">
-					{fallow.ecosystem.map((e) => (
-						<li key={e.name}>
-							<a
-								href={e.url}
-								{...external}
-								className="sheet block h-full p-7 md:p-8"
-							>
-								<p className="text-sm font-semibold text-clay">{e.label}</p>
-								<p className="display mt-3 flex items-center gap-2 text-3xl">
-									{e.name} <Arrow className="text-xl" />
-								</p>
-								<p className="mt-3 text-muted">{e.body}</p>
-							</a>
-						</li>
-					))}
-				</ul>
+					{fallow.name}
+				</h2>
+				<div>
+					<p className="text-2xl leading-tight font-bold tracking-[-0.01em] text-balance">
+						{fallow.tagline}
+					</p>
+					<p className="mt-4 max-w-[38rem] text-muted">{fallow.intro}</p>
+					<div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
+						<a href={fallow.url} {...external} className="btn">
+							fallow.tools <Arrow />
+						</a>
+						<a href={fallow.repo} {...external} className="link">
+							Star on GitHub <Arrow />
+						</a>
+					</div>
+				</div>
 			</div>
-		</section>
+
+			<RatingPlate
+				items={readings}
+				odometer
+				className="mt-12 grid-cols-2 md:mt-16 lg:grid-cols-4"
+				valueClassName="text-5xl md:text-6xl"
+			/>
+
+			<div className="mt-12 grid gap-x-14 gap-y-12 md:mt-16 lg:grid-cols-[7fr_5fr]">
+				<Terminal lines={fallow.terminal} />
+				<div>
+					<h3 className="display text-4xl md:text-5xl">What one run reports</h3>
+					<dl className="mt-6 border-b-2 border-rule">
+						{fallow.finds.map((f) => (
+							<div
+								key={f.name}
+								data-reveal="row"
+								className="ruled grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr] sm:items-baseline"
+							>
+								<dt className="display-sm text-2xl">{f.name}</dt>
+								<dd className="text-[0.9375rem] text-muted">{f.body}</dd>
+							</div>
+						))}
+					</dl>
+				</div>
+			</div>
+
+			<ul className="mt-16 grid border-t-[3px] border-rule md:mt-24 md:grid-cols-3">
+				{fallow.steps.map((step) => (
+					<li
+						key={step.title}
+						data-reveal="rise"
+						className="border-line pt-5 pb-7 not-first:border-t md:pr-8 md:pb-2 md:not-first:border-t-0 md:not-first:border-l md:not-first:pl-6"
+					>
+						<h3 className="display text-3xl leading-[0.95] md:text-4xl">
+							{step.title}
+						</h3>
+						<p className="mt-4 max-w-md text-muted">{step.body}</p>
+					</li>
+				))}
+			</ul>
+
+			<ul
+				aria-label="Where Fallow runs"
+				className="mt-10 flex flex-wrap gap-x-7 gap-y-2 border-t border-line pt-5 font-mono text-sm md:mt-14"
+			>
+				{fallow.integrations.map((item) => (
+					<li key={item}>{item}</li>
+				))}
+			</ul>
+		</Band>
 	);
 }

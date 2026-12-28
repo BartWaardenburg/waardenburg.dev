@@ -1,115 +1,58 @@
-'use client';
+import { Band } from '@/components/Band';
+import { career, halls, type Role } from '@/content';
 
-import { motion, useScroll, useSpring } from 'motion/react';
-import { useRef } from 'react';
-
-import { Counter, Reveal, SplitWords } from '@/components/Motion';
-import { PaintedLogo } from '@/components/PaintedLogo';
-import { career, crestLogos } from '@/content';
-import { PaintLight } from '@/components/PaintLight';
-import signpost from '@/assets/signpost.webp';
-import { PaintedProp } from '@/components/PaintedProp';
-
-const FIRST_YEAR = 2013;
+function Entry({ entry }: { entry: Role }) {
+	return (
+		<li
+			data-reveal="row"
+			className={`ruled group px-[var(--gutter)] lg:px-5 ${entry.highlight ? 'on-yellow surface' : ''}`}
+		>
+			<div className="grid gap-x-8 gap-y-2 py-5 lg:grid-cols-[10rem_4fr_8fr] lg:items-baseline lg:py-6">
+				<p className="stamp display-sm text-2xl whitespace-nowrap">
+					{entry.years}
+				</p>
+				<h3 className="display text-3xl leading-[0.95] md:text-4xl">
+					{entry.org}
+				</h3>
+				<div>
+					<p className="text-lg leading-snug font-bold">{entry.role}</p>
+					<p className="mt-1.5 max-w-[44rem] text-muted">{entry.body}</p>
+					<p className="mt-2.5 font-mono text-sm text-muted">
+						{entry.tags.join(', ')}
+					</p>
+				</div>
+			</div>
+		</li>
+	);
+}
 
 export function Career() {
-	const list = useRef<HTMLOListElement>(null);
-	const { scrollYProgress } = useScroll({
-		target: list,
-		offset: ['start 0.6', 'end 0.6'],
-	});
-	const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-
 	return (
-		<section
+		<Band
 			id="career"
-			aria-labelledby="career-title"
-			className="paint brushed wash-forest px-5 pt-28 pb-20 md:px-10 md:pt-40 md:pb-28"
+			material="concrete"
+			labelledBy="career-title"
+			sign={halls.career.sign}
+			className="pt-10 pb-16 md:pt-14 md:pb-24"
 		>
-			<PaintLight />
-			<div className="mx-auto grid max-w-[1440px] gap-16 lg:grid-cols-[0.9fr_1.1fr]">
-				<div className="lg:sticky lg:top-28 lg:self-start">
-					<h2
-						id="career-title"
-						className="display text-[clamp(3.25rem,8vw,7rem)] leading-[0.86]"
-					>
-						<SplitWords
-							text="The long *trail* here."
-							accentClassName="ink-dusk"
-						/>
-					</h2>
-					<div className="mt-10 flex items-end gap-4">
-						<span className="display text-[clamp(5.5rem,12vw,10.5rem)] leading-[0.8] text-accent">
-							<Counter value={new Date().getFullYear() - FIRST_YEAR} />
-						</span>
-						<span className="mb-1 font-semibold">
-							years
-							<br />
-							shipping for the web
-						</span>
-					</div>
-					<p className="mt-6 max-w-md text-muted">
-						From front-end consultant to tech lead to chapter lead for 35
-						developers, across ANWB, the Dutch government and agencies. Design
-						systems, accessibility, and architecture for sites with hundreds of
-						thousands of daily users.
-					</p>
-					<PaintedProp
-						image={signpost}
-						sizes="(min-width: 1024px) 220px, 150px"
-						className="mt-10 h-52 w-auto lg:h-72"
-					/>
-				</div>
-
-				<ol ref={list} className="relative">
-					<span
-						aria-hidden
-						className="absolute top-0 bottom-0 left-[7px] w-0.5 rounded-full bg-line"
-					/>
-					<motion.span
-						aria-hidden
-						style={{ scaleY }}
-						className="absolute top-0 bottom-0 left-[7px] w-0.5 origin-top rounded-full bg-accent"
-					/>
-					{career.map((r) => (
-						<Reveal
-							as="li"
-							key={`${r.org}-${r.years}`}
-							className="relative pb-14 pl-12 last:pb-0"
-						>
-							<span
-								aria-hidden
-								className="absolute top-[0.45rem] left-0 h-0.5 w-4 rounded-full bg-accent"
-							/>
-							<p className="font-mono text-xs text-accent">{r.years}</p>
-							<PaintedLogo logo={r.logo} className="mt-5 max-w-full" />
-							{/* a logo that shows the name stands in for the title */}
-							<h3
-								className={
-									crestLogos.has(r.logo)
-										? 'display mt-5 text-4xl md:text-5xl'
-										: 'sr-only'
-								}
-							>
-								{r.org}
-							</h3>
-							<p
-								className={`text-xl leading-tight font-semibold tracking-tight ${crestLogos.has(r.logo) ? 'mt-2' : 'mt-5'}`}
-							>
-								{r.role}
-							</p>
-							<p className="mt-4 max-w-2xl text-muted">{r.body}</p>
-							<ul className="mt-4 flex flex-wrap gap-2">
-								{r.tags.map((t) => (
-									<li key={t} className="tag">
-										{t}
-									</li>
-								))}
-							</ul>
-						</Reveal>
-					))}
-				</ol>
-			</div>
-		</section>
+			<h2
+				id="career-title"
+				data-reveal="shutter"
+				className="display text-[clamp(4rem,20cqw,7rem)] lg:text-[min(12.4cqw,11.25rem)]"
+			>
+				12 years of web platforms.
+			</h2>
+			<p className="mt-8 max-w-[46rem] text-lg md:mt-10 md:text-xl">
+				From front-end consultant to tech lead to chapter lead for 35
+				developers, across ANWB, the Dutch government and agencies. Design
+				systems, accessibility, and architecture for sites with hundreds of
+				thousands of daily users.
+			</p>
+			<ol className="-mx-[var(--gutter)] mt-12 border-b-2 border-rule md:mt-16 lg:-mx-5">
+				{career.map((r) => (
+					<Entry key={`${r.org}-${r.years}`} entry={r} />
+				))}
+			</ol>
+		</Band>
 	);
 }

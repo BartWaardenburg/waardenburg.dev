@@ -1,1 +1,0 @@
-export { PaintedLogo } from './PaintedLogo';

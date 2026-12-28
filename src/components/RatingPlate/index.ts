@@ -1,0 +1,1 @@
+export { RatingPlate } from './RatingPlate';

@@ -7,43 +7,29 @@ export interface LogoMask {
 }
 
 export const logoMasks: Record<string, LogoMask> = {
-	'/logos/acorn.svg': { src: '/logos/paint/acorn.png', ratio: 3.804 },
-	'/logos/anwb.svg': { src: '/logos/paint/anwb.png', ratio: 1.964 },
-	'/logos/fallow.svg': { src: '/logos/paint/fallow.png', ratio: 3.508 },
-	'/logos/ictu.svg': { src: '/logos/paint/ictu.png', ratio: 3.142 },
-	'/logos/incentro.svg': { src: '/logos/paint/incentro.png', ratio: 5.879 },
-	'/logos/ind.svg': { src: '/logos/paint/ind.png', ratio: 2.513 },
-	'/logos/isagentready.svg': {
-		src: '/logos/paint/isagentready.png',
-		ratio: 1.487,
-	},
+	'/logos/acorn.svg': { src: '/logos/mono/acorn.png', ratio: 3.804 },
+	'/logos/ind.svg': { src: '/logos/mono/ind.png', ratio: 2.513 },
 	'/logos/nldesignsystem.svg': {
-		src: '/logos/paint/nldesignsystem.png',
+		src: '/logos/mono/nldesignsystem.png',
 		ratio: 3.458,
 	},
-	'/logos/norday.svg': { src: '/logos/paint/norday.png', ratio: 2.513 },
 	'/logos/oorlogsbronnen.svg': {
-		src: '/logos/paint/oorlogsbronnen.png',
+		src: '/logos/mono/oorlogsbronnen.png',
 		ratio: 2.846,
 	},
 	'/logos/portofrotterdam.svg': {
-		src: '/logos/paint/portofrotterdam.png',
+		src: '/logos/mono/portofrotterdam.png',
 		ratio: 3.346,
 	},
-	'/logos/rijksoverheid.svg': {
-		src: '/logos/paint/rijksoverheid.png',
-		ratio: 1.75,
-	},
-	'/logos/rotterdam.svg': { src: '/logos/paint/rotterdam.png', ratio: 5.55 },
+	'/logos/rotterdam.svg': { src: '/logos/mono/rotterdam.png', ratio: 5.55 },
 	'/logos/rotterdampas.svg': {
-		src: '/logos/paint/rotterdampas.png',
+		src: '/logos/mono/rotterdampas.png',
 		ratio: 2.941,
 	},
-	'/logos/rvig.png': { src: '/logos/paint/rvig.png', ratio: 2.693 },
-	'/logos/sdu.svg': { src: '/logos/paint/sdu.png', ratio: 4.938 },
-	'/logos/vpro.svg': { src: '/logos/paint/vpro.png', ratio: 3.297 },
+	'/logos/rvig.png': { src: '/logos/mono/rvig.png', ratio: 2.693 },
+	'/logos/vpro.svg': { src: '/logos/mono/vpro.png', ratio: 3.297 },
 	'/logos/zeeuwsmuseum.svg': {
-		src: '/logos/paint/zeeuwsmuseum.png',
+		src: '/logos/mono/zeeuwsmuseum.png',
 		ratio: 2.696,
 	},
 };

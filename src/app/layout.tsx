@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 
 import { JsonLd } from '@/components/JsonLd';
-import { display, mono } from '@/fonts';
+import { MotionRoot } from '@/components/Motion/MotionRoot';
+import { body, display, mono } from '@/fonts';
 import '@/styles/globals.css';
 
 const title = 'Bart Waardenburg · Software factories, developer tools & talks';
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
 				url: '/og-image.png',
 				width: 1200,
 				height: 630,
-				alt: 'Bart Waardenburg · Developer tools, talks & teaching',
+				alt: 'Bart Waardenburg: I build and maintain software factories, and share what holds up.',
 			},
 		],
 		locale: 'en_US',
@@ -79,7 +80,7 @@ export const metadata: Metadata = {
 				url: '/twitter-image.png',
 				width: 1200,
 				height: 600,
-				alt: 'Bart Waardenburg · Developer tools, talks & teaching',
+				alt: 'Bart Waardenburg: I build and maintain software factories, and share what holds up.',
 			},
 		],
 	},
@@ -101,12 +102,9 @@ export const viewport: Viewport = {
 	width: 'device-width',
 	initialScale: 1,
 	maximumScale: 5,
-	themeColor: '#f6efe1',
+	themeColor: '#0a0a0a',
 	colorScheme: 'light',
 };
-
-// Marks the document as scripted before first paint, so scroll reveals can start hidden.
-const jsProbe = `document.documentElement.classList.add('js');`;
 
 export default function RootLayout({
 	children,
@@ -116,14 +114,14 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={`${display.variable} ${mono.variable}`}
-			suppressHydrationWarning
+			className={`${display.variable} ${body.variable} ${mono.variable}`}
 		>
 			<head>
-				<script dangerouslySetInnerHTML={{ __html: jsProbe }} />
 				<JsonLd />
 			</head>
-			<body>{children}</body>
+			<body>
+				<MotionRoot>{children}</MotionRoot>
+			</body>
 		</html>
 	);
 }

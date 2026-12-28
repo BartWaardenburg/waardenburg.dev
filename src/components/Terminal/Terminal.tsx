@@ -1,115 +1,130 @@
 'use client';
 
-import {
-	animate,
-	useInView,
-	useMotionValue,
-	useMotionValueEvent,
-	useReducedMotion,
-} from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useInView, useMotionValueEvent } from 'motion/react';
+import { useRef, useState } from 'react';
 
-interface TerminalLine {
-	kind: 'cmd' | 'dim' | 'blank' | 'head' | 'path' | 'fail';
-	text: string;
-}
+import type { TerminalLine } from '@/content';
+import { useReplay } from '@/lib/useReplay';
 
-const STYLE: Record<TerminalLine['kind'], string> = {
-	cmd: 'text-[#fff8ea] font-semibold',
-	dim: 'text-[#f4ecdc]/55',
-	blank: '',
-	head: 'text-sun font-bold',
-	path: 'text-[#cdd6bc]',
-	fail: 'text-[#f39270]',
+const SECONDS = 3.4;
+
+const STYLE: Record<TerminalLine['kind'], { line: string; marker?: string }> = {
+	cmd: { line: 'font-semibold' },
+	dim: { line: 'text-muted' },
+	blank: { line: '' },
+	head: { line: 'font-semibold', marker: 'text-yellow' },
+	fault: { line: 'font-semibold', marker: 'text-fault' },
+	path: { line: '' },
+	fail: { line: 'font-semibold', marker: 'text-fault' },
+};
+
+/** The steps of the wait after the command, before the first line of output. */
+const WAIT = 8;
+/** The steps that one printed line takes. A blank line takes one step. */
+const PRINT = 4;
+
+/**
+ * The steps of one line. A command is typed, one step per character. A line of
+ * output is printed at once.
+ */
+const stepsOf = (line: TerminalLine): number => {
+	if (line.kind === 'cmd') return line.text.length + WAIT;
+	return line.kind === 'blank' ? 1 : PRINT;
 };
 
 interface TerminalProps {
-	lines: TerminalLine[];
+	lines: readonly TerminalLine[];
 	title?: string;
-	className?: string;
 }
 
-/** A terminal window that types out its session the first time it is seen. */
-export function Terminal({
-	lines,
-	title = 'zsh: fallow',
-	className,
-}: TerminalProps) {
+/**
+ * An industrial console. The first time it is seen it types its command and
+ * prints the output, line by line. "Run again" plays the session again. The part
+ * that is not there yet is invisible, so the console never changes size.
+ */
+export function Terminal({ lines, title = 'zsh: fallow' }: TerminalProps) {
 	const ref = useRef<HTMLDivElement>(null);
-	const reduce = useReducedMotion();
-	const inView = useInView(ref, { once: true, margin: '0px 0px -15% 0px' });
-	const total = lines.reduce((s, l) => s + Math.max(1, l.text.length), 0);
-	const typed = useMotionValue(0);
-	const [chars, setChars] = useState(total);
-	const [ready, setReady] = useState(false);
-
-	// server HTML carries the full session; once hydrated, start from an empty prompt
-	useEffect(() => {
-		if (reduce) return;
-		setReady(true);
-		setChars(Math.floor(typed.get() * total));
-	}, [reduce, typed, total]);
-
-	useEffect(() => {
-		if (!inView || reduce) return;
-		const c = animate(typed, 1, { duration: 3.2, ease: 'linear', delay: 0.2 });
-		return () => c.stop();
-	}, [typed, inView, reduce]);
-
-	useMotionValueEvent(typed, 'change', (v) => {
-		if (!ready) return;
-		const next = Math.floor(Math.min(1, Math.max(0, v)) * total);
-		setChars((prev) => (prev === next ? prev : next));
+	const onScreen = useInView(ref);
+	const total = lines.reduce((sum, line) => sum + stepsOf(line), 0);
+	const [step, setStep] = useState(total);
+	/** The session has played. The lines of the server HTML do not print themselves. */
+	const [played, setPlayed] = useState(false);
+	const { progress, replay } = useReplay(ref, SECONDS);
+	useMotionValueEvent(progress, 'change', (v) => {
+		setStep(Math.floor(v * total));
+		if (v < 1) setPlayed(true);
 	});
+	const done = step >= total;
 
-	let budget = chars;
-	let caretPlaced = false;
+	const starts = lines.map((_, i) =>
+		lines.slice(0, i).reduce((sum, line) => sum + stepsOf(line), 0),
+	);
 
 	return (
-		<div
-			ref={ref}
-			className={`overflow-hidden rounded-xl bg-[#15110c] text-[#f4ecdc] shadow-[0_30px_44px_-22px_rgb(0_0_0/0.85)] ${className ?? ''}`}
-		>
-			<div className="flex items-center gap-2 border-b border-[#f4ecdc]/10 px-4 py-3">
-				<span className="size-2.5 rounded-full bg-clay" />
-				<span className="size-2.5 rounded-full bg-sun" />
-				<span className="size-2.5 rounded-full bg-sage" />
-				<span className="ml-3 font-mono text-[11px] text-[#f4ecdc]/60">
-					{title}
-				</span>
+		<div ref={ref} className="on-black surface flex flex-col self-start">
+			<div className="flex items-stretch justify-between border-b-2 border-line">
+				<p className="label px-4 py-3 text-muted md:px-6">{title}</p>
+				<button
+					type="button"
+					onClick={replay}
+					className="key label cursor-pointer border-l-2 border-line px-4 text-yellow -outline-offset-3 hover:bg-yellow hover:text-ink hover:[--focus:var(--color-ink)] motion-reduce:hidden md:px-6"
+				>
+					Run again
+				</button>
 			</div>
 			<p className="sr-only">{lines.map((l) => l.text).join('\n')}</p>
 			<pre
 				aria-hidden
-				className="min-h-[19.5rem] p-5 font-mono text-[11px] leading-relaxed break-words whitespace-pre-wrap sm:text-xs md:text-[13px]"
+				className="p-4 font-mono text-xs leading-[1.7] wrap-anywhere whitespace-pre-wrap md:p-6 md:text-sm md:leading-[1.7]"
 			>
 				{lines.map((line, i) => {
-					const len = Math.max(1, line.text.length);
-					const shown = Math.max(0, Math.min(len, budget));
-					budget -= len;
-					if (shown === 0 && caretPlaced)
-						return <div key={i} className="h-[1.6em]" />;
-					const partial = shown < len;
-					const caret = partial && !caretPlaced;
-					if (caret) caretPlaced = true;
+					const start = starts[i] ?? 0;
+					const typed = line.kind === 'cmd';
+					const here = step >= start && step < start + stepsOf(line);
+					const shown = typed
+						? Math.min(line.text.length, Math.max(0, step - start))
+						: step >= start
+							? line.text.length
+							: 0;
+					const { line: style, marker } = STYLE[line.kind];
 					const text = line.text.slice(0, shown);
 					return (
-						<div
-							key={i}
-							className={`${STYLE[line.kind]} min-h-[1.6em]`}
-							aria-hidden
-						>
-							{line.kind === 'cmd' && <span className="text-sun">❯ </span>}
-							<span className={caret ? 'caret' : ''}>{text}</span>
+						<div key={i} className={`min-h-[1.7em] ${style}`}>
+							{typed && <span className="text-yellow">$ </span>}
+							<span
+								className={
+									typed
+										? here
+											? 'caret'
+											: undefined
+										: played && step >= start
+											? 'teletype inline-block'
+											: undefined
+								}
+							>
+								{marker ? (
+									<>
+										<span className={marker}>{text.slice(0, 1)}</span>
+										{text.slice(1)}
+									</>
+								) : (
+									text
+								)}
+							</span>
+							<span className="invisible">{line.text.slice(shown)}</span>
 						</div>
 					);
 				})}
-				{!caretPlaced && (
-					<div aria-hidden>
-						<span className="text-sun">❯ </span>
-						<span className="caret" />
-					</div>
-				)}
+				<div className="min-h-[1.7em]">
+					<span className={done ? undefined : 'invisible'}>
+						<span className="text-yellow">$ </span>
+						<span
+							className={
+								done ? `caret ${onScreen ? 'caret-blink' : ''}` : undefined
+							}
+						/>
+					</span>
+				</div>
 			</pre>
 		</div>
 	);
