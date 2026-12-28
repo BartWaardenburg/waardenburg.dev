@@ -45,6 +45,18 @@
 	}
 }
 
+/*
+ * The progress of a marking, from 0 (off) to 1 (on). It is the only thing that has a
+ * transition: the ground and the text both follow from it. The ground fades. The
+ * text turns over at the moment that both text colours have the same contrast on the
+ * ground, so the text can be read in each frame, also when the pointer turns back.
+ */
+@property --mark {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0;
+}
+
 @layer base {
 	html {
 		background: var(--color-ink);
@@ -265,37 +277,24 @@
 		font-weight: 700;
 		line-height: 1.2;
 		cursor: pointer;
-		transition:
-			background-color 0.15s ease,
-			color 0.15s ease,
-			transform 0.18s var(--ease-detent);
-	}
-	.btn:hover {
-		background: var(--color-ground);
-		color: var(--color-fg);
+		--swap: 120ms;
+		--swap-ease: ease-out;
+		transition: transform 0.18s var(--ease-detent);
 	}
 	/* The press: the key goes down fast and comes back on the detent. */
 	.btn:active {
 		transform: translateY(3px);
-		transition-duration: 0.15s, 0.15s, 0.04s;
+		transition-duration: 0.04s;
 	}
 	.btn svg,
 	.link svg,
 	.row svg {
-		transition: transform 0.2s var(--ease-detent);
-	}
-	.btn:hover svg,
-	.link:hover svg {
-		transform: translate(0.12em, -0.12em);
+		transition: transform var(--swap) var(--swap-ease);
 	}
 	.on-black .btn {
 		border-color: var(--color-yellow);
 		background: var(--color-yellow);
 		color: var(--color-ink);
-	}
-	.on-black .btn:hover {
-		background: var(--color-ink);
-		color: var(--color-yellow);
 	}
 
 	.link {
@@ -308,13 +307,33 @@
 		text-decoration-thickness: 2px;
 		text-underline-offset: 0.3em;
 		cursor: pointer;
+		--swap: 120ms;
+		--swap-ease: ease-out;
 	}
-	/* The spread makes the plate a little larger than the text. It takes no space. */
-	.link:hover {
-		background: var(--color-fg);
-		box-shadow: 0 0 0 0.22em var(--color-fg);
-		color: var(--color-ground);
-		text-decoration-color: transparent;
+	@media (hover: hover) {
+		.btn:hover {
+			--swap: 160ms;
+			--swap-ease: var(--ease-out-expo);
+			background: var(--color-ground);
+			color: var(--color-fg);
+		}
+		.on-black .btn:hover {
+			background: var(--color-ink);
+			color: var(--color-yellow);
+		}
+		/* The spread makes the plate a little larger than the text. It takes no space. */
+		.link:hover {
+			--swap: 160ms;
+			--swap-ease: var(--ease-out-expo);
+			background: var(--color-fg);
+			box-shadow: 0 0 0 0.22em var(--color-fg);
+			color: var(--color-ground);
+			text-decoration-color: transparent;
+		}
+		.btn:hover svg,
+		.link:hover svg {
+			transform: translate(0.12em, -0.12em);
+		}
 	}
 
 	/*
@@ -334,12 +353,34 @@
 	}
 
 	/*
-	 * A row that answers the pointer: the floor marking runs in from the left and
-	 * the arrow moves out. The row itself stands still.
+	 * A row that answers the pointer. The floor marking fades in over the full width
+	 * and slides a few pixels to its stop. See `--mark` for the text. `--swap` is the
+	 * time of the way out. The active state sets the way in.
 	 */
 	.row {
+		--swap: 120ms;
+		--swap-ease: ease-out;
+		--turn: calc(round(up, clamp(0, var(--mark) - 0.48, 1), 1) * 100%);
 		position: relative;
 		isolation: isolate;
+		color: color-mix(in srgb, var(--color-ink) var(--turn), var(--color-fg));
+		transition: --mark var(--swap) var(--swap-ease);
+	}
+	/* The sign of a row on a black band: yellow, and black on the marking. */
+	.row-sign {
+		color: color-mix(
+			in srgb,
+			var(--color-ink) var(--turn),
+			var(--color-yellow)
+		);
+	}
+	/* Muted text is dark on both grounds, so it can fade. */
+	.row .text-muted {
+		color: color-mix(
+			in srgb,
+			var(--color-ink) calc(var(--mark) * 100%),
+			var(--color-muted)
+		);
 	}
 	.row::after {
 		content: '';
@@ -348,44 +389,28 @@
 		inset: 0 calc(var(--bleed, 0.5rem) * -1);
 		z-index: -1;
 		background: var(--row-mark, var(--color-yellow));
-		transform: scaleX(0);
-		transform-origin: left;
-		transition: transform 0.22s var(--ease-detent);
+		opacity: var(--mark);
+		/* not more than the bleed, so the marking is always below all of the text */
+		transform: translateX(calc((var(--mark) - 1) * var(--bleed, 0.5rem)));
+		pointer-events: none;
 	}
-	.row:has(:focus-visible)::after,
-	.row:focus-visible::after {
-		transform: scaleX(1);
-	}
-	.row:has(:focus-visible),
-	.row:focus-visible {
-		--color-fg: var(--color-ink);
-		--color-muted: var(--color-ink);
+	/* `data-on` is a row that is on without the pointer: the hall that is on. */
+	.row:is([data-on], :focus-visible, :has(:focus-visible)) {
+		--mark: 1;
+		--swap: 180ms;
+		--swap-ease: var(--ease-out-expo);
 		--focus: var(--color-ink);
-		color: var(--color-ink);
 	}
 	@media (hover: hover) {
-		.row:hover::after {
-			transform: scaleX(1);
-		}
 		.row:hover {
-			--color-fg: var(--color-ink);
-			--color-muted: var(--color-ink);
+			--mark: 1;
+			--swap: 180ms;
+			--swap-ease: var(--ease-out-expo);
 			--focus: var(--color-ink);
-			color: var(--color-ink);
 		}
 		.row:hover :not(.link) > svg {
 			transform: translate(0.2em, -0.2em);
 		}
-	}
-	/* A row that is on without the pointer: the line of the hall that is on. */
-	.row[data-on]::after {
-		transform: scaleX(1);
-	}
-	.row[data-on] {
-		--color-fg: var(--color-ink);
-		--color-muted: var(--color-ink);
-		--focus: var(--color-ink);
-		color: var(--color-ink);
 	}
 	/* One link that covers its whole row. */
 	.row-link::after {
@@ -418,13 +443,81 @@
 		height: 1lh;
 	}
 
-	/* A key of a switchboard. It goes down under the finger. */
+	/*
+	 * A key of a switchboard: yellow with black text when it is on. It goes down under
+	 * the finger. A key without `aria-pressed` or `data-on` comes on under the pointer.
+	 * Do not add a `transition-*` utility: it replaces this list.
+	 */
 	.key {
+		--swap: 120ms;
+		--swap-ease: ease-out;
+		--turn: calc(round(up, clamp(0, var(--mark) - 0.48, 1), 1) * 100%);
+		background: color-mix(
+			in srgb,
+			var(--color-yellow) calc(var(--mark) * 100%),
+			var(--color-ink)
+		);
+		color: color-mix(
+			in srgb,
+			var(--color-ink) var(--turn),
+			var(--key-text, var(--color-yellow))
+		);
+		transition:
+			--mark var(--swap) var(--swap-ease),
+			transform 0.18s var(--ease-detent);
+	}
+	.key[data-on] {
+		--mark: 1;
+		--swap: 160ms;
+		--focus: var(--color-ink);
+	}
+	/* Small-text replay keys swap ground and ink atomically so contrast stays 14:1. */
+	button.key:not([aria-pressed]) {
+		background: var(--color-ink);
+		color: var(--color-yellow);
 		transition: transform 0.18s var(--ease-detent);
+	}
+	@media (hover: hover) {
+		button.key:not([aria-pressed]):hover {
+			background: var(--color-yellow);
+			color: var(--color-ink);
+			--focus: var(--color-ink);
+		}
 	}
 	.key:active {
 		transform: translateY(2px);
+		transition-duration: var(--swap), 0.04s;
+	}
+	button.key:not([aria-pressed]):active {
 		transition-duration: 0.04s;
+	}
+
+	/*
+	 * A readout. All its texts are in the same place, and only the text that is on
+	 * can be seen. The incoming line starts immediately while the prior line holds
+	 * briefly, so a fast sweep over the keys never leaves the readout blank.
+	 */
+	.readout {
+		display: grid;
+	}
+	.readout > [data-line] {
+		grid-area: 1 / 1;
+		visibility: hidden;
+		opacity: 0;
+		transform: translateY(0.25rem);
+		transition:
+			opacity 90ms ease-out 30ms,
+			transform 90ms ease-out,
+			visibility 120ms;
+	}
+	.readout > [data-line][data-on] {
+		visibility: visible;
+		opacity: 1;
+		transform: none;
+		transition:
+			opacity 120ms ease-out,
+			transform 140ms var(--ease-out-expo),
+			visibility 0s;
 	}
 
 	/*
@@ -432,9 +525,14 @@
 	 * it only stamps the date.
 	 */
 	.stamp {
+		--swap: 110ms;
+		--swap-ease: ease-out;
+		--turn: calc(round(up, clamp(0, var(--mark) - 0.54, 1), 1) * 100%);
 		position: relative;
 		isolation: isolate;
 		width: fit-content;
+		color: color-mix(in srgb, var(--color-yellow) var(--turn), var(--color-fg));
+		transition: --mark var(--swap) var(--swap-ease);
 	}
 	.stamp::before {
 		content: '';
@@ -442,23 +540,14 @@
 		inset: -0.14em -0.32em -0.1em;
 		z-index: -1;
 		background: var(--color-ink);
-		transform: scaleX(0);
-		transform-origin: left;
-		transition: transform 0.2s var(--ease-detent);
+		opacity: var(--mark);
+		transform: translateX(calc((var(--mark) - 1) * 0.3em));
+		pointer-events: none;
 	}
 	@media (hover: hover) {
 		.group:hover .stamp {
-			color: var(--color-yellow);
-		}
-		.group:hover .stamp::before {
-			transform: scaleX(1);
-		}
-		/* the value of a plate cell goes down a little, like a stamped digit */
-		.plate > * > dd {
-			transition: transform 0.14s var(--ease-detent);
-		}
-		.plate > *:hover > dd {
-			transform: translateY(2px);
+			--mark: 1;
+			--swap: 150ms;
 		}
 	}
 
@@ -469,6 +558,7 @@
 		height: 0.625rem;
 		flex: none;
 		background: var(--color-line);
+		transition: background-color var(--swap, 150ms) var(--swap-ease, ease-out);
 	}
 	.lamp[data-on] {
 		background: var(--color-yellow);
@@ -486,6 +576,29 @@
 		background: currentColor;
 		-webkit-mask: var(--logo) left center / contain no-repeat;
 		mask: var(--logo) left center / contain no-repeat;
+	}
+
+	/*
+	 * The lights of the factory drawing. They are always there, and only their opacity
+	 * changes. The floors come on from the ground up. They go off together, without a
+	 * delay, so the pointer can turn the light around at each moment.
+	 */
+	.shift-lamp,
+	.flood {
+		opacity: 0;
+	}
+	.shift-lamp {
+		transition: opacity 450ms ease-in-out;
+	}
+	.shift-lamp[data-lit] {
+		opacity: 1;
+	}
+	.flood {
+		transition: opacity 140ms ease-out;
+	}
+	.hall[data-on] .flood {
+		opacity: 1;
+		transition: opacity 200ms ease-out calc(var(--k) * 18ms);
 	}
 
 	.caret::after {
@@ -593,27 +706,6 @@
 	}
 	to {
 		clip-path: inset(-2%);
-	}
-}
-/* A tube light: it flickers two times before it stays on. */
-@keyframes lamp-on {
-	0% {
-		opacity: 0;
-	}
-	18% {
-		opacity: 1;
-	}
-	36% {
-		opacity: 0.2;
-	}
-	58% {
-		opacity: 1;
-	}
-	72% {
-		opacity: 0.55;
-	}
-	100% {
-		opacity: 1;
 	}
 }
 @keyframes blink {
@@ -760,13 +852,6 @@
 	[data-reveal='factory'][data-seen='in'] .span {
 		animation: wipe 0.36s linear calc(var(--n) * 520ms + 400ms) backwards;
 	}
-	.lamp-new {
-		animation: lamp-on 0.4s step-end;
-	}
-	.flood > rect {
-		animation: lamp-on 0.34s step-end calc(var(--k) * 16ms) backwards;
-	}
-
 	/* The odometer: the wheels turn to their digit. The right wheel turns longest. */
 	html[data-motion] [data-reveal='odometer']:not([data-seen]) .odo-wheel {
 		transform: translateY(0);
@@ -807,5 +892,6 @@
 		animation-duration: 0.001ms !important;
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.001ms !important;
+		transition-delay: 0s !important;
 	}
 }

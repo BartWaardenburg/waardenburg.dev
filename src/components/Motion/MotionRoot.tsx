@@ -3,12 +3,13 @@
 import {
 	MotionConfig,
 	useMotionValueEvent,
-	useReducedMotion,
 	useScroll,
 	useSpring,
 	useVelocity,
 } from 'motion/react';
 import { useEffect, useRef, type ReactNode } from 'react';
+
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 /** Elements that enter the screen together start one after the other, up to this number. */
 const MAX_ORDER = 8;
@@ -79,7 +80,7 @@ const MAX_PUSH = 7;
  * stops the conveyors that are not on the screen.
  */
 function useConveyorDrive(): void {
-	const reduce = useReducedMotion();
+	const reduce = usePrefersReducedMotion();
 	const { scrollY } = useScroll();
 	const speed = useSpring(useVelocity(scrollY), {
 		stiffness: 160,
@@ -87,6 +88,12 @@ function useConveyorDrive(): void {
 	});
 	const belts = useRef<Animation[]>([]);
 	const pushed = useRef(false);
+
+	useEffect(() => {
+		if (!reduce) return;
+		for (const belt of belts.current) belt.updatePlaybackRate(1);
+		pushed.current = false;
+	}, [reduce]);
 
 	useMotionValueEvent(speed, 'change', (v) => {
 		if (reduce) return;
