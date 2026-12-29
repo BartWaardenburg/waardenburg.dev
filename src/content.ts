@@ -82,19 +82,21 @@ export const fallow = {
 	repo: 'https://github.com/fallow-rs/fallow',
 	tagline: 'Codebase intelligence for TypeScript and JavaScript.',
 	intro:
-		'Linters read your code one file at a time. Fallow reads the whole project graph and tells you what to delete, merge or refactor: dead code, duplication, complexity, circular dependencies, architecture boundaries and design-system drift. It ships as one Rust binary on the Oxc parser, needs no TypeScript compiler, and runs deterministically, with no AI inside the analyzer.',
+		'Linters read your code one file at a time. Fallow builds the full project graph and runs 151 rules across 11 categories: dead code, duplication and semantic clones, health and complexity hotspots, architecture boundaries and import cycles, styling drift, reachable security sinks, mutation testing, and feature flags. One Rust binary on Oxc, with an optional --type-aware companion and a public empirical outcome ledger.',
+	pluginCount: '150+',
+	ruleCount: '151',
 	steps: [
 		{
 			title: 'Your code is a graph.',
-			body: 'Every import is an edge. Fallow resolves all of them across 100+ framework plugins, so it knows which files, exports and dependencies nothing reaches.',
+			body: 'Every import is an edge. Over 150 built-in framework plugins resolve Next.js, Vite, Nuxt, Astro, SvelteKit, Angular, Vitest and workspaces without setup, so Fallow knows what nothing reaches.',
 		},
 		{
-			title: 'One binary. Six kinds of answers.',
-			body: 'Built in Rust on Oxc, with no TypeScript compiler and no Node.js runtime. Deterministic output with typed JSON contracts, so CI and coding agents can act on it without guessing.',
+			title: 'One binary. 151 rules.',
+			body: 'Built in Rust on Oxc with an optional --type-aware companion. Deterministic findings with stable fingerprints, 16 output formats (JSON, SARIF, CodeClimate, PR comments), and pre-registered rule studies in fallow-rs/evals.',
 		},
 		{
-			title: 'Where developers already are.',
-			body: 'CLI, VS Code, Neovim, Zed, an LSP server, GitHub Actions, GitLab CI, Node bindings, and an MCP server so coding agents check the blast radius before they edit.',
+			title: 'Where developers and agents work.',
+			body: 'CLI, VS Code, Neovim, Zed, JetBrains, LSP, GitHub Actions, GitLab CI, Node bindings, a 15-tool MCP server with Code Mode, and one-command setup for Claude Code, Codex, Grok Build, OpenCode, Gemini CLI and Copilot.',
 		},
 	],
 	terminal: [
@@ -120,26 +122,48 @@ export const fallow = {
 	finds: [
 		{
 			name: 'Dead code',
-			body: 'Unused files, exports, types, members and dependencies',
+			body: 'Unused files, exports, types, class and enum members, and dependencies, with dry-run auto-fix',
 		},
-		{ name: 'Duplication', body: 'Clone groups across JS, TS and stylesheets' },
 		{
-			name: 'Complexity',
-			body: 'Hotspots, with a 0 to 100 health score per file',
+			name: 'Duplication',
+			body: 'Clone groups across JS, TS, CSS, Vue, Svelte and Astro, plus opt-in similar-code intent detection',
 		},
-		{ name: 'Cycles', body: 'Circular imports and re-export loops' },
-		{ name: 'Boundaries', body: 'Layered, hexagonal and feature-sliced rules' },
-		{ name: 'Design drift', body: 'Styling that escapes the design system' },
+		{
+			name: 'Health & complexity',
+			body: 'Cyclomatic and cognitive hotspots, CRAP scores, coverage gaps, churn, and a 0 to 100 health score',
+		},
+		{
+			name: 'Architecture & guard',
+			body: 'Import cycles, boundary presets (layered, hexagonal, feature-sliced, bulletproof, deep-modules), and pre-edit guard',
+		},
+		{
+			name: 'Security',
+			body: '50 opt-in reachable sink and dataflow rules for injection, SSRF, open redirects, secrets and unsafe headers',
+		},
+		{
+			name: 'Styling drift',
+			body: 'Off-system CSS values, unused tokens and classes, selector complexity, and broken references',
+		},
+		{
+			name: 'Mutation testing',
+			body: 'Opt-in fallow mutation mutates source code against your test suite to expose untested behavior',
+		},
+		{
+			name: 'PR gates & flags',
+			body: 'fallow audit gates pull requests on newly introduced issues only; fallow flags tracks flag retirement',
+		},
 	],
 	integrations: [
 		'CLI',
 		'VS Code',
 		'Neovim',
 		'Zed',
+		'JetBrains',
 		'LSP',
-		'MCP server',
+		'MCP + Code Mode',
 		'GitHub Actions',
 		'GitLab CI',
+		'SARIF & CodeClimate',
 		'Node bindings',
 		'Agent skills',
 	],
@@ -149,33 +173,52 @@ export const fallowCloud = {
 	name: 'Fallow Cloud',
 	url: 'https://fallow.cloud',
 	tagline:
-		'Production call counts per function, per deployment, and a report of what changed between deployments.',
+		'Production intelligence, guardrails, and runtime verification for teams and coding agents.',
 	intro:
-		'Fallow Cloud is analytics for your code. A beacon counts the production calls to each function, and Fallow Cloud joins those counts to the static graph that Fallow builds. After each deploy, the team sees which code is hot, warm, cold or not called, and what changed since the deployment before. Engineers and coding agents read the same numbers before they change a function, and they delete cold code with evidence.',
+		'Fallow Cloud joins exact, unsampled production telemetry from Node, Bun, Deno, Cloudflare Workers, Vercel, and browsers with Fallow’s static graph. Beyond function and branch call counts, it tracks deployment diffs, scrubbed production errors, per-function CPU and wall-time bottlenecks, CI test cost against production protection, and deterministic PR and pre-edit guardrails.',
+	capabilities: [
+		{
+			name: 'Runtime coverage',
+			body: 'Unsampled function and branch call counts across Node, Bun, Deno, Cloudflare Workers, Vercel and browsers, with opt-in source maps and proven-dead verdicts.',
+		},
+		{
+			name: 'Errors & performance',
+			body: 'Scrubbed error groups with triage queues, route patterns, and per-function wall-time impact and p95 latency histograms across deployments.',
+		},
+		{
+			name: 'PR & agent guardrails',
+			body: 'Hosted fallow-cloud[bot] GitHub Check Runs and sticky PR comments, agent hooks for Claude Code, Codex, OpenCode and Cursor, plus Agent Yield tracking.',
+		},
+		{
+			name: 'Deploy & test intelligence',
+			body: 'Deployment diffs (heated, cooled, stopped, uncalled), canary verification, signed Slack and HTTPS webhooks, and test cost vs production protection.',
+		},
+	],
+	mcpCount: 21,
 	/**
-	 * Tools of the hosted MCP server. `call` shows the arguments of the tool with
-	 * their documented defaults, from the input schema of the server.
+	 * Representative tools from the 21-tool hosted MCP server (OAuth). `call`
+	 * shows arguments and defaults verified against the server input schemas.
 	 */
 	tools: [
 		{
-			name: 'get_file_context',
-			body: 'Usage, errors, CPU time and production callers for each function in a file.',
-			call: 'get_file_context({ repo, path, period_days: 30 })',
+			name: 'get_production_context',
+			body: 'Calls, errors, performance and ownership for a file, function, route or error group.',
+			call: 'get_production_context({ repo, file, period_days: 30 })',
 		},
 		{
 			name: 'evaluate_guardrail',
-			body: 'Checks a planned edit or delete against the policy of the organization.',
+			body: 'Checks a planned edit, refactor or delete against the organization’s guardrail policy.',
 			call: "evaluate_guardrail({ repo, stage: 'pre_edit', intent: 'modify', files })",
 		},
 		{
-			name: 'get_proven_dead',
-			body: 'Lists deletion candidates with the static and runtime proof for each one.',
-			call: "get_proven_dead({ repo, period: '30d', limit: 50 })",
+			name: 'find_performance_bottlenecks',
+			body: 'Ranks production wall-time impact, p95 tail latency and regressions between deploys.',
+			call: "find_performance_bottlenecks({ repo, rank: 'impact' })",
 		},
 		{
-			name: 'verify_deployment',
-			body: 'Checks after a deploy if the changed functions ran, failed or became slower.',
-			call: "verify_deployment({ repo, sha, scope: 'changed' })",
+			name: 'get_test_cost_report',
+			body: 'Maps CI test duration against the production functions each test actually protects.',
+			call: 'get_test_cost_report({ repo, commit_sha })',
 		},
 	],
 };
@@ -183,9 +226,10 @@ export const fallowCloud = {
 export const isAgentReady = {
 	name: 'IsAgentReady',
 	url: 'https://isagentready.com',
+	repo: 'https://github.com/isagentready/isagentready',
 	tagline: 'Is your website ready for AI agents?',
 	intro:
-		'Search is splitting in two: people and agents. IsAgentReady scans any site against 74 checkpoints and tells you exactly what to fix so LLMs and agents can find, understand and act on it. Think of it as Lighthouse for answer engines.',
+		'Search is splitting in two: people and agents. IsAgentReady scans any site under methodology 2027-01 across 74 checkpoints with an access gate, four weighted headline categories and a security hygiene panel. Beyond single-URL scores, it runs multi-page site audits, continuous monitoring with regression alerts, public rankings, and MCP App views, open source under AGPL-3.0.',
 	scanUrl: 'https://your-site.com',
 	checkpoints: 74,
 	categories: [
@@ -201,23 +245,29 @@ export const isAgentReady = {
 	],
 	stack: [
 		'TypeScript',
-		'Cloudflare Workers',
-		'Effect',
+		'Effect 4',
 		'TanStack Start',
-		'React',
-		'D1',
+		'Cloudflare Workers & Containers',
+		'Alchemy',
+		'D1 & R2',
 	],
 	surfaces: [
 		{
-			name: 'Web app',
-			body: 'Letter grades, public rankings, and PDF reports.',
+			name: 'Web app & rankings',
+			body: 'Scored reports, purpose profiles, public rankings, and PDF or Markdown exports.',
 		},
-		{ name: 'CLI', body: 'Scan from the terminal or in CI.' },
 		{
-			name: 'MCP server',
-			body: 'Agents can scan sites and read the rankings.',
+			name: 'Site audits & monitoring',
+			body: 'Multi-page site audits and continuous monitoring with regression alerts.',
 		},
-		{ name: 'Agent skills', body: 'Fix the findings inside your editor.' },
+		{
+			name: 'MCP & MCP Apps',
+			body: 'Hosted MCP server with interactive MCP App views so agents can scan and inspect findings.',
+		},
+		{
+			name: 'CLI & open source',
+			body: 'Open-source AGPL-3.0 scanner and terminal or CI CLI built on Effect 4 and Cloudflare.',
+		},
 	],
 };
 
@@ -246,6 +296,20 @@ export const openSource: OssProject[] = [
 			'PostNL',
 			'bol',
 		],
+	},
+	{
+		name: 'fallow-evals',
+		kind: 'Outcome ledger',
+		body: 'Pre-registered empirical studies measuring whether static analysis rules actually hold up in practice, publishing supported results, nulls and contradictions together.',
+		url: 'https://github.com/fallow-rs/evals',
+		tags: ['Empirical evals', 'Ledger', 'MIT / CC BY 4.0'],
+	},
+	{
+		name: 'cargo-fallow',
+		kind: 'Rust CLI',
+		body: 'Pre-release Cargo subcommand that analyzes Rust workspaces on stable Rust with ra_ap_syntax and runs package mutation tests.',
+		url: 'https://github.com/fallow-rs/cargo-fallow',
+		tags: ['Rust', 'ra_ap_syntax', 'Mutation'],
 	},
 	{
 		name: 'srcmap',

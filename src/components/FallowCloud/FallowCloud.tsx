@@ -32,9 +32,23 @@ export function FallowCloud() {
 				</div>
 			</div>
 
-			<div className="mt-14 border-t-[3px] border-rule pt-6 md:mt-20">
+			<ul className="mt-14 grid border-t-[3px] border-rule sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+				{fallowCloud.capabilities.map((cap) => (
+					<li
+						key={cap.name}
+						data-reveal="rise"
+						className="border-line pt-5 pb-7 not-first:border-t sm:pr-6 sm:not-first:border-t-0 lg:not-first:border-l lg:not-first:pl-6"
+					>
+						<h3 className="display-sm text-3xl">{cap.name}</h3>
+						<p className="mt-2 font-medium">{cap.body}</p>
+					</li>
+				))}
+			</ul>
+
+			<div className="mt-10 border-t-[3px] border-rule pt-6 md:mt-14">
 				<h3 className="display-sm text-2xl md:text-3xl">
-					Hosted MCP tools that coding agents call on production
+					{fallowCloud.mcpCount} hosted MCP tools (OAuth) for coding agents on
+					production
 				</h3>
 				<ToolBank tools={fallowCloud.tools} />
 			</div>
