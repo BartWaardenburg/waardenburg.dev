@@ -27,9 +27,14 @@ export function AgentReady() {
 						{iar.tagline}
 					</p>
 					<p className="mt-4 max-w-[38rem] text-muted">{iar.intro}</p>
-					<a href={iar.url} {...external} className="btn mt-6 self-start">
-						Scan your site <Arrow />
-					</a>
+					<div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
+						<a href={iar.url} {...external} className="btn">
+							Scan your site <Arrow />
+						</a>
+						<a href={iar.repo} {...external} className="link">
+							Source on GitHub <Arrow />
+						</a>
+					</div>
 					<RatingPlate
 						items={iar.facts}
 						odometer

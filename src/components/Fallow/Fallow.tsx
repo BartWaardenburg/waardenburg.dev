@@ -18,8 +18,8 @@ export function Fallow({ stats }: { stats: Stats }) {
 			value: compact.format(stats.fallowDownloads),
 		},
 		{ label: 'GitHub stars', value: compact.format(stats.fallowStars) },
-		{ label: 'Framework plugins', value: '100+' },
-		{ label: 'Kinds of findings', value: String(fallow.finds.length) },
+		{ label: 'Framework plugins', value: fallow.pluginCount },
+		{ label: 'Rules', value: fallow.ruleCount },
 	];
 
 	return (

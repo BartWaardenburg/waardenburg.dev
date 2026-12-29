@@ -43,7 +43,7 @@ export function ToolBank({ tools }: { tools: readonly Tool[] }) {
 								<span className="flex items-center justify-between gap-3">
 									<code
 										data-on={on}
-										className="key -mx-1.5 px-1.5 py-0.5 font-mono text-[0.9375rem] font-semibold group-active:translate-y-0.5"
+										className="key -mx-1.5 min-w-0 px-1.5 py-0.5 font-mono text-sm font-semibold wrap-anywhere group-active:translate-y-0.5 xl:text-[0.9375rem]"
 									>
 										{tool.name}
 									</code>
